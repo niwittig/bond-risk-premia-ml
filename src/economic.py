@@ -4,11 +4,14 @@
    with risk aversion gamma chooses each month between the n-year bond and the
    1-year risk-free bond for a 12-month holding period. The weight is
 
-       w_t = (E_t[rx_{t+12}] + 0.5 * s2_t) / (gamma * s2_t),  clipped to [-1, 2],
+       w_t = E_t[rx_{t+12}] / (gamma * s2_t),  clipped to [-1, 2]   (BBT, Section 6.1),
 
-   where s2_t is an exponentially weighted (alpha = 0.05) variance of the excess
-   returns realised up to t (log returns: the 0.5 * s2 term is the Jensen correction).
-   Portfolio return R_p = y_t^(1) + w_t rx_{t+12}; CER = mean(R_p) - gamma/2 var(R_p).
+   where s2_t is the exponentially weighted (alpha = 0.05) mean of the model's own
+   squared forecast errors realised up to t (BBT follow Thornton & Valente 2012:
+   Sigma_{t+1|t} = Var_t(rx - E_t[rx]) estimated from past forecast errors). Until 12
+   out-of-sample errors are realised, the EWMA variance of the excess returns realised
+   up to t is used instead. Portfolio return R_p = y_t^(1) + w_t rx_{t+12};
+   CER = mean(R_p) - gamma/2 var(R_p).
    The gain is CER(model) - CER(EH benchmark), annualised, in percent; significance by a
    HAC (12 lags) test on the difference of the per-period utilities.
 
@@ -41,9 +44,22 @@ def ewma_variance(realised_by_origin: pd.Series, horizon: int = 12, alpha: float
     return var.reindex(realised_by_origin.index).ffill()
 
 
+def error_variance(forecast: pd.Series, realised: pd.Series, fallback: pd.Series, horizon: int = 12,
+                   alpha: float = 0.05) -> pd.Series:
+    """EWMA of past squared forecast errors, available at each origin (no look-ahead).
+
+    Row s (error of the forecast made at s) is known at s + horizon. Origins before the
+    first realised error use ``fallback`` (EWMA variance of realised excess returns).
+    """
+    e2 = ((realised - forecast) ** 2).dropna()
+    v = e2.ewm(alpha=alpha, adjust=True).mean().shift(horizon)
+    v = v.reindex(forecast.index)
+    return v.fillna(fallback.reindex(forecast.index))
+
+
 def optimal_weight(mu: np.ndarray, s2: np.ndarray, gamma: float, bounds: tuple[float, float]) -> np.ndarray:
-    """Mean-variance weight on the risky bond with Jensen correction, winsorised."""
-    w = (mu + 0.5 * s2) / (gamma * s2)
+    """Mean-variance weight on the risky bond, w = mu / (gamma s2), winsorised (BBT eq. 11)."""
+    w = mu / (gamma * s2)
     return np.clip(w, bounds[0], bounds[1])
 
 
@@ -59,10 +75,10 @@ def cer_table(fcs: dict[str, pd.DataFrame], rx: pd.DataFrame, y1: pd.Series, mat
         series = {}
         for name, fc in fcs.items():
             g = fc[fc["maturity"] == mat].set_index("origin").sort_index()
-            mu_b = g["benchmark_forecast"].values
-            v = s2.reindex(g.index).values
-            for key, mu in ((name, g["forecast"].values), ("__EH__", mu_b)):
-                w = optimal_weight(mu, v, gamma, bounds)
+            fb = s2.reindex(g.index)
+            for key, col in ((name, "forecast"), ("__EH__", "benchmark_forecast")):
+                v = error_variance(g[col], g["realised"], fb, 12, alpha).values
+                w = optimal_weight(g[col].values, v, gamma, bounds)
                 series[key] = pd.Series(y1.reindex(g.index).values + w * g["realised"].values, index=g.index)
         base = series["__EH__"]
         cer_b = base.mean() - gamma / 2 * base.var()

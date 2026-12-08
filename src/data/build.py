@@ -115,15 +115,21 @@ def read_liu_wu(path: Path) -> pd.DataFrame:
     percent. The header row is located automatically.
     """
     raw = pd.read_excel(path, header=None)
+
+    def as_months(row: pd.Series) -> pd.Series:
+        # headers are numbers (12) or strings such as "  12 m" (2021-2025 releases)
+        return pd.to_numeric(row.astype(str).str.replace(r"\s*m(onths?)?\s*$", "", regex=True).str.strip(),
+                             errors="coerce")
+
     hdr = None
     for i in range(min(30, len(raw))):
-        vals = pd.to_numeric(raw.iloc[i, 1:], errors="coerce")
+        vals = as_months(raw.iloc[i, 1:])
         if vals.notna().sum() > 100 and {12, 24, 120} <= set(vals.dropna().astype(int)):
             hdr = i
             break
     if hdr is None:
         raise ValueError("Could not find the maturity header row in the Liu-Wu file")
-    mats = pd.to_numeric(raw.iloc[hdr, 1:], errors="coerce")
+    mats = as_months(raw.iloc[hdr, 1:])
     body = raw.iloc[hdr + 1 :]
     dates = body.iloc[:, 0]
     if np.issubdtype(pd.Series(dates).dtype, np.number) or str(dates.iloc[0]).isdigit():
@@ -145,7 +151,7 @@ def read_bundesbank(raw_dir: Path, compounding: str = "continuous") -> pd.DataFr
         rows = []
         with open(path, encoding="utf-8", errors="ignore") as fh:
             for ln in fh:
-                m = re.match(r"^\s*\"?(\d{4}-\d{2})\"?\s*[,;]\s*\"?([-\d.,]+)\"?", ln)
+                m = re.match(r"^\s*\"?(\d{4}-\d{2})\"?\s*[,;]\s*\"?(-?\d+(?:[.,]\d+)?)\"?", ln)
                 if m:
                     rows.append((m.group(1), float(m.group(2).replace(",", "."))))
         s = pd.Series(dict(rows), dtype=float)
@@ -203,7 +209,15 @@ def balanced_panel(levels: pd.DataFrame, tcodes: pd.Series, start: str, end: str
     difference), so the first sample month is not lost. Series that are missing
     anywhere in the sample are dropped, as in the paper; the list is logged.
     """
-    tr = pd.DataFrame({c: transform_series(levels[c], int(tcodes[c])) for c in levels.columns})
+    # Single interior gaps (e.g. October 2025, when the US government shutdown cancelled
+    # the CPI and household-survey releases) are filled with the previous month's level:
+    # no future information is used. Longer gaps still drop the series.
+    inner = levels.ffill(limit=1).where(levels.bfill().notna())
+    filled = (inner.notna() & levels.isna()).loc[start:end]
+    if filled.any().any():
+        LOG.info("forward-filled single-month gaps: %s",
+                 {c: [d.strftime("%Y-%m") for d in filled.index[filled[c]]] for c in filled.columns[filled.any()]})
+    tr = pd.DataFrame({c: transform_series(inner[c], int(tcodes[c])) for c in inner.columns})
     tr = tr.loc[start:end]
     keep = tr.columns[tr.notna().all()]
     dropped = sorted(set(tr.columns) - set(keep))
@@ -211,60 +225,56 @@ def balanced_panel(levels: pd.DataFrame, tcodes: pd.Series, start: str, end: str
     return tr[keep]
 
 
-def read_ea_md_qd_de(dest: Path) -> tuple[pd.DataFrame, pd.Series, dict[str, str]]:
-    """Locate and read the German monthly panel inside the EA-MD-QD Zenodo files.
+# EA-MD-QD transformation codes (info sheet, columns TR1-TR3; see routine_data.py in
+# the release): 1 log, 2 dlog, 3 d2log, 4 level, 5 diff, 6 d2 -> McCracken-Ng codes.
+EA_TO_MN = {1: 4, 2: 5, 3: 6, 4: 1, 5: 2, 6: 3}
 
-    EA-MD-QD ships spreadsheets (inside a zip) with one sheet/file per country and
-    frequency plus transformation codes. File names have changed across releases,
-    so the reader searches for a monthly German table that has a transformation-code
-    row. Returns (levels, tcodes, descriptions). Raises with a clear message if the
-    layout is not recognised, so the mapping can be adapted instead of guessed.
+
+def read_ea_md_qd_de(dest: Path, country: str = "DE", tr: str = "TR2") -> tuple[pd.DataFrame, pd.Series, dict[str, str]]:
+    """Read the German monthly series of the EA-MD-QD release (Barigozzi & Lissona).
+
+    Layout (checked on the 2026-11 release): the zip holds ``<CC>data.xlsx`` per
+    country with a ``data`` sheet (first column ``Time``, first day of the month;
+    quarterly series filled only in quarter-end months) and an ``info`` sheet
+    (``Name, Frequency, Class, TR1, TR2, TR3``). We keep the monthly series
+    (``Frequency == 'M'``) and use the "light" transformation codes ``TR2``, the
+    release's default, converted to McCracken-Ng codes. A log code on a series with
+    non-positive values is switched to its level counterpart, as the release's own
+    routine does. Returns (levels, McCracken-Ng tcodes, {series: class}).
     """
     import zipfile
 
     for z in dest.glob("*.zip"):
         with zipfile.ZipFile(z) as zf:
             zf.extractall(dest / "unzipped")
-    cands = [p for p in dest.rglob("*") if p.suffix.lower() in {".xlsx", ".xls", ".csv"}]
-    LOG.info("EA-MD-QD files: %s", [p.name for p in cands][:40])
-
-    def score(p: Path) -> int:
-        n = p.name.lower()
-        return 3 * bool(re.search(r"(^|[^a-z])de([^a-z]|$)|germany", n)) + 2 * ("month" in n or re.search(r"_m[._]", n) is not None)
-
-    for path in sorted(cands, key=score, reverse=True):
-        if score(path) < 3:
-            continue
-        sheets = pd.read_excel(path, sheet_name=None, header=None) if path.suffix != ".csv" else {"csv": pd.read_csv(path, header=None)}
-        for name, raw in sheets.items():
-            first = raw.iloc[:, 0].astype(str).str.lower()
-            trow = first[first.str.contains("transf|tcode|code", regex=True)]
-            if trow.empty:
-                continue
-            ti = trow.index[0]
-            hdr = raw.iloc[0, 1:].astype(str)
-            tcodes = pd.to_numeric(raw.iloc[ti, 1:], errors="coerce")
-            body = raw.iloc[ti + 1 :]
-            dates = pd.to_datetime(body.iloc[:, 0], errors="coerce")
-            ok = dates.notna()
-            if ok.sum() < 60:
-                continue
-            levels = body.loc[ok].iloc[:, 1:].apply(pd.to_numeric, errors="coerce")
-            levels.columns = hdr.values
-            levels.index = _month_end_index(dates[ok])
-            tc = pd.Series(tcodes.values, index=hdr.values).fillna(1).astype(int)
-            LOG.info("EA-MD-QD Germany monthly: %s / %s, %d series", path.name, name, levels.shape[1])
-            return levels, tc, {c: c for c in levels.columns}
-    raise FileNotFoundError(
-        "Could not find a German monthly table with transformation codes in data/raw/ea_md_qd. "
-        "Inspect the files and adapt read_ea_md_qd_de (log above lists them)."
-    )
+    cands = sorted(p for p in dest.rglob(f"{country}data.xlsx") if p.parent.name != "raw")
+    if not cands:
+        raise FileNotFoundError(
+            f"No {country}data.xlsx in {dest}. Inspect the EA-MD-QD release and adapt read_ea_md_qd_de."
+        )
+    path = cands[-1]
+    data = pd.read_excel(path, sheet_name="data")
+    info = pd.read_excel(path, sheet_name="info")
+    monthly = info[info["Frequency"].astype(str).str.upper() == "M"]
+    names = [n for n in monthly["Name"] if n in data.columns]
+    levels = data.set_index(data.columns[0])[names].apply(pd.to_numeric, errors="coerce")
+    levels.index = _month_end_index(pd.to_datetime(levels.index))
+    codes = monthly.set_index("Name")[tr].astype(int)
+    tc = {}
+    for n in names:
+        c = int(codes[n])
+        if c in (1, 2, 3) and (levels[n].dropna() <= 0).any():
+            c += 3
+        tc[n] = EA_TO_MN[c]
+    desc = monthly.set_index("Name")["Class"].astype(str).to_dict()
+    LOG.info("EA-MD-QD %s monthly: %s, %d series, %s..%s", country, path.relative_to(dest),
+             len(names), levels.index.min().date(), levels.index.max().date())
+    return levels, pd.Series(tc), desc
 
 
 def _transform_ea(levels: pd.DataFrame, tcodes: pd.Series) -> pd.DataFrame:
-    """EA-MD-QD uses its own code list; codes 0/1 = levels, 2 = diff, 3 = 2nd diff, 4 = log,
-    5 = dlog, 6 = d2log, 7 = growth-rate diff (same convention as McCracken-Ng)."""
-    return pd.DataFrame({c: transform_series(levels[c], max(1, int(tcodes[c]))) for c in levels.columns})
+    """Apply the (already converted) McCracken-Ng codes to the EA-MD-QD levels."""
+    return pd.DataFrame({c: transform_series(levels[c], int(tcodes[c])) for c in levels.columns})
 
 
 # --------------------------------------------------------------------------- #

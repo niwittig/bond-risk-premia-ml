@@ -33,7 +33,7 @@ NAMES = {
     "hist_mean": "Historical mean (EH)", "cp": "Cochrane-Piazzesi", "pcr3": "PCR (3 PCs)",
     "pcr5": "PCR (5 PCs)", "pcr10": "PCR (10 PCs)", "pls": "PLS", "ridge": "Ridge", "lasso": "Lasso",
     "enet": "Elastic net", "gbrt": "Boosted trees", "rf": "Random forest", "ert": "Extra trees",
-    "nn_1l": "NN 1 layer (3)", "nn_2l": "NN 2 layers (5-3)", "nn_3l": "NN 3 layers (7-5-3)",
+    "nn_1l": "NN 1 layer (3)", "nn_2l": "NN 2 layers (3-3)", "nn_3l": "NN 3 layers (3-3-3)",
     "nn_macro_dense": "NN dense macro (32)", "nn_group_ens": "NN group ensemble",
     "nn_group_ens_small": "NN group ensemble (small)",
 }
@@ -68,6 +68,7 @@ class Reporter:
         self.captions: list[tuple[str, str]] = []
         self.facts: dict[str, object] = {}
         self.mats = cfg["samples"]["maturities"]
+        self.ew = cfg["samples"].get("ew_maturities", self.mats)
         self.rep = cfg["samples"]["report_maturities"]
         self.lags = cfg["inference"]["nw_lags"]
 
@@ -78,7 +79,7 @@ class Reporter:
             return None
         df = pd.read_parquet(p)
         df["origin"] = pd.to_datetime(df["origin"])
-        return add_portfolio(df, self.mats)
+        return add_portfolio(df, self.ew)
 
     def save_table(self, df: pd.DataFrame, name: str, caption: str, robustness: bool = False,
                    md: pd.DataFrame | None = None) -> None:
@@ -204,7 +205,7 @@ def us_replication(rep: Reporter) -> dict:
     eco = cfg["economic"]
     allf = {f"{NAMES[m]} [{p}]": rep.fc("us", m, p) for p, ms in (("yields", ym), ("macro", mm)) for m in ms}
     allf = {k: v for k, v in allf.items() if v is not None}
-    cer = cer_table(allf, ds.rx, ds.yields[1], rep.mats, eco["gamma"], tuple(eco["weight_bounds"]),
+    cer = cer_table(allf, ds.rx, ds.yields[1], rep.ew, eco["gamma"], tuple(eco["weight_bounds"]),
                     eco["ewma_alpha"], rep.lags)
     cer_num = cer.pivot(index="model", columns="maturity", values="cer_gain_pct")
     cer_p = cer.pivot(index="model", columns="maturity", values="dm_p")
@@ -219,7 +220,7 @@ def us_replication(rep: Reporter) -> dict:
     strat_models = {k: v for k, v in fcs.items()}
     for mat in (cfg["economic"]["strategy_maturity"], 0):
         st = strategy_table(strat_models, ds.rx, ds.rxm, mat, eco["gamma"], tuple(eco["weight_bounds"]),
-                            eco["ewma_alpha"], eco["tc_bps"], rep.mats).set_index("strategy")
+                            eco["ewma_alpha"], eco["tc_bps"], rep.ew).set_index("strategy")
         lab = "EW" if mat == 0 else f"{mat}y"
         rep.save_table(st.round(3), f"strategy_us_{lab}", f"Timing strategy, US {lab}: 12 staggered tranches, "
                        "monthly returns 1990-2018; Sharpe gross and net of 2/5/10 bp per unit traded.")
@@ -357,7 +358,7 @@ def us_extension(rep: Reporter) -> None:
     fcs.update({NAMES[m] + " [macro]": rep.fc("usext", m, "macro") for m in ("enet", "rf", "nn_group_ens")})
     fcs = {k: v for k, v in fcs.items() if v is not None}
     post_fcs = {k: v[(v["origin"].dt.to_period("M") + 12).dt.to_timestamp("M") >= pd.Timestamp(post)] for k, v in fcs.items()}
-    cer = cer_table(post_fcs, ds.rx, ds.yields[1], rep.mats, eco["gamma"], tuple(eco["weight_bounds"]), eco["ewma_alpha"])
+    cer = cer_table(post_fcs, ds.rx, ds.yields[1], rep.ew, eco["gamma"], tuple(eco["weight_bounds"]), eco["ewma_alpha"])
     rep.save_table(cer.pivot(index="model", columns="maturity", values="cer_gain_pct").round(2), "EXT_us_post2018_cer",
                    "US post-publication window: annualised CER gains (%) vs EH, gamma = 5.")
     fig, ax = plt.subplots(figsize=(7.5, 4))
@@ -433,11 +434,11 @@ def germany(rep: Reporter) -> None:
         ds = load_dataset("de_yields", cfg["paths"]["processed"])
         fcs = {NAMES[m]: rep.fc("de", m, "yields") for m in ["cp", "pcr3", "enet", "rf", "nn_1l", "nn_2l"]}
         fcs = {k: v for k, v in fcs.items() if v is not None}
-        cer = cer_table(fcs, ds.rx, ds.yields[1], rep.mats, eco["gamma"], tuple(eco["weight_bounds"]), eco["ewma_alpha"])
+        cer = cer_table(fcs, ds.rx, ds.yields[1], rep.ew, eco["gamma"], tuple(eco["weight_bounds"]), eco["ewma_alpha"])
         rep.save_table(cer.pivot(index="model", columns="maturity", values="cer_gain_pct").round(2), "DE_cer",
                        "Germany: annualised CER gains (%) vs EH, gamma = 5.")
         st = strategy_table(fcs, ds.rx, ds.rxm, 10, eco["gamma"], tuple(eco["weight_bounds"]), eco["ewma_alpha"],
-                            eco["tc_bps"], rep.mats).set_index("strategy")
+                            eco["tc_bps"], rep.ew).set_index("strategy")
         rep.save_table(st.round(3), "strategy_de_10y", "Germany 10-year Bund timing strategy (staggered tranches).")
     rep.facts.update({"de_r1": de, "de_macro": dm2 if not dm2.empty else None, "de_usmacro": du})
 
@@ -508,7 +509,7 @@ def robustness(rep: Reporter) -> None:
     fcs = {k: v for k, v in fcs.items() if v is not None}
     rows = []
     for g in eco["gamma_grid"]:
-        cer = cer_table(fcs, ds.rx, ds.yields[1], rep.mats, g, tuple(eco["weight_bounds"]), eco["ewma_alpha"])
+        cer = cer_table(fcs, ds.rx, ds.yields[1], rep.ew, g, tuple(eco["weight_bounds"]), eco["ewma_alpha"])
         rows.append(cer[cer["maturity"].isin([10, 0])].assign(gamma=g))
     if rows:
         t = pd.concat(rows).pivot_table(index=["model", "gamma"], columns="maturity", values="cer_gain_pct")

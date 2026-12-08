@@ -10,3 +10,4 @@ results_fast/
 papers/*.pdf
 .env
 .DS_Store
+data/raw/ea_md_qd/unzipped/

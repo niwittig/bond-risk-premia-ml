@@ -37,10 +37,9 @@ data:
     url: https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv
   fred_md:
     landing_page: https://www.stlouisfed.org/research/economists/mccracken/fred-databases
-    current_url: https://files.stlouisfed.org/files/htdocs/fred-md/monthly/current.csv
+    # The latest vintage and the historical-vintages zip are found by scraping the landing page.
     # Vintage used for the replication (closest to the paper's data, 2019-01).
     replication_vintage: "2019-01"
-    vintage_url_template: https://files.stlouisfed.org/files/htdocs/fred-md/monthly/{vintage}.csv
   bundesbank:
     url_template: "https://api.statistiken.bundesbank.de/rest/download/BBSIS/M.I.ZST.ZI.EUR.S1311.B.A604.R{nn}XX.R.A.A._Z._Z.A?format=csv&lang=en"
     # Svensson spot rates are continuously compounded by construction of the
@@ -61,6 +60,7 @@ data:
 samples:
   maturities: [2, 3, 4, 5, 6, 7, 8, 9, 10]   # targets rx^(n)
   report_maturities: [2, 3, 4, 5, 7, 10]     # columns in the tables
+  ew_maturities: [2, 3, 4, 5, 7, 10]         # EW portfolio = 1/6 sum over these (BBT p. 17)
   horizon: 12                                # months (1-year holding period)
   us_replication:
     start: "1971-08"
@@ -125,16 +125,16 @@ models:
   nn:
     seeds: 10                 # members averaged at every re-estimation (>= 10)
     lr: [0.001, 0.01]
-    penalty: [0.00001, 0.0001, 0.001, 0.01]   # L1 and L2 strength (elastic)
-    dropout: [0.1, 0.3]
+    penalty: [0.0001, 0.001, 0.01]   # L1 and L2 strength (BBT Table F.1: 0.01, 0.001 group net; 0.0001 fwd net)
+    dropout: [0.1, 0.3, 0.5]         # BBT Table F.1: 0.1, 0.3, 0.5
     batch_size: 32
     max_epochs: 500
     patience: 20
     # Architectures. Yields-only nets take the 10 forward rates.
     yields_only:
       nn_1l: [3]
-      nn_2l: [5, 3]
-      nn_3l: [7, 5, 3]
+      nn_2l: [3, 3]        # BBT Table 1 "NN - 2 Layer (3 nodes each)"
+      nn_3l: [3, 3, 3]     # BBT Table 1 "NN - 3 Layer (3 nodes each)"
     # Macro nets: forward rates enter through their own small sub-net and the
     # macro block through a hidden layer (dense) or one sub-net per group.
     macro:

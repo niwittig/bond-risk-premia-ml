@@ -69,8 +69,30 @@ _EA_RULES: list[tuple[int, str]] = [
 ]
 
 
+# Explicit mapping of the EA-MD-QD monthly mnemonics (country suffix removed),
+# checked against the release's _data_description.pdf. Used before the keyword rules.
+_EA_PREFIX: list[tuple[str, int]] = [
+    ("UNE", 2),                          # unemployment (total, <25, >25)
+    ("REER", 6), ("LTIRT", 6),           # real effective exchange rate, long-term rate
+    ("IP", 1),                           # industrial production by MIG
+    ("TRN", 4),                          # turnover in industry (sales)
+    ("PPI", 7), ("HICP", 7),             # producer and consumer prices
+    ("KCONFIX", 3),                      # construction confidence (closest to housing)
+    ("ICONFIX", 4), ("CCONFIX", 4), ("ESENTIX", 4), ("RTCONFIX", 4), ("SCONFIX", 4),
+    ("BCI", 4), ("CCI", 4),              # surveys / confidence
+    ("SHIX", 8),                         # share price index
+]
+
+
 def map_ea_md_qd_group(series: str, description: str = "") -> int:
-    """Map a German EA-MD-QD series to one of the 8 FRED-MD groups by keyword (0 = unmatched)."""
+    """Map a German EA-MD-QD series to one of the 8 FRED-MD groups (0 = unmatched).
+
+    Exact mnemonic prefixes first (``_EA_PREFIX``), then keywords.
+    """
+    base = re.sub(r"_[A-Z]{2}$", "", series)
+    for prefix, grp in _EA_PREFIX:
+        if base.startswith(prefix):
+            return grp
     text = f"{series} {description}".lower()
     for grp, pattern in _EA_RULES:
         if re.search(pattern, text):

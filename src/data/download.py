@@ -33,7 +33,9 @@ import requests
 from src.utils import load_config, setup_logging
 
 LOG = logging.getLogger("brp.download")
-HEADERS = {"User-Agent": "Mozilla/5.0 (research data download; bond-risk-premia-ml)"}
+# The default python-requests User-Agent is used on purpose: the St. Louis Fed CDN
+# drops connections from browser-like or custom agent strings.
+HEADERS: dict[str, str] = {}
 TIMEOUT = 120
 
 
@@ -129,13 +131,15 @@ def download_liu_wu(cfg: dict, raw: Path, force: bool) -> None:
     try:
         html = _get(page).text
         ids = []
-        for m in re.finditer(r'href="([^"]*drive\.google\.com[^"]*)"[^>]*>(.*?)</a>', html, re.S | re.I):
+        html = html.replace("&amp;", "&")
+        for m in re.finditer(r'href="([^"]*(?:drive|docs)\.google\.com[^"]*)"[^>]*>(.*?)</a>', html, re.S | re.I):
             href, text = m.group(1), re.sub("<[^>]+>", "", m.group(2))
             fid = re.search(r"(?:/d/|id=)([A-Za-z0-9_-]{20,})", href)
             if fid:
                 ids.append((fid.group(1), text.strip()))
         LOG.info("Liu-Wu page lists %d Drive links: %s", len(ids), [t for _, t in ids][:10])
         monthly = [i for i, t in ids if re.search(r"month", t, re.I)] or [i for i, _ in ids]
+        monthly = list(dict.fromkeys(monthly))
         for fid in monthly:
             url = f"https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t"
             r = _get(url)
@@ -153,39 +157,52 @@ def download_liu_wu(cfg: dict, raw: Path, force: bool) -> None:
 
 
 def download_fred_md(cfg: dict, raw: Path, force: bool) -> None:
-    """FRED-MD: the replication vintage (2019-01) and the latest ``current.csv``."""
+    """FRED-MD: the replication vintage (2019-01) and the latest monthly vintage.
+
+    Since 2025 the files live under www.stlouisfed.org/-/media/...; the old
+    files.stlouisfed.org URLs redirect to the FRED home page (HTML, status 200), so
+    every download is checked to start with the ``sasdate`` header. The latest vintage
+    is the first ``monthly/YYYY-MM-md.csv`` link on the landing page; historical
+    vintages come from the "historical vintages" zip.
+    """
     fm = cfg["data"]["fred_md"]
-    targets = {
-        "fredmd_current.csv": fm["current_url"],
-        f"fredmd_{fm['replication_vintage']}.csv": fm["vintage_url_template"].format(
-            vintage=fm["replication_vintage"]
-        ),
-    }
-    for name, url in targets.items():
-        if _exists(raw, name, force):
-            continue
-        try:
-            _save(_get(url).content, raw / name)
-            update_manifest(raw, name, url, "FRED-MD monthly panel")
-            continue
-        except DownloadError as exc:
-            LOG.warning("%s; trying the landing page for a historical-vintage zip", exc)
-        vintage = fm["replication_vintage"]
-        html = _get(fm["landing_page"]).text
-        zips = re.findall(r'href="([^"]+\.zip)"', html, re.I)
-        for z in zips:
-            zurl = z if z.startswith("http") else "https://www.stlouisfed.org" + z
-            zf = zipfile.ZipFile(io.BytesIO(_get(zurl).content))
-            hit = [n for n in zf.namelist() if n.endswith(f"{vintage}.csv")]
-            if hit:
-                _save(zf.read(hit[0]), raw / name)
-                update_manifest(raw, name, zurl + "#" + hit[0], "FRED-MD vintage from zip")
-                break
-        else:
-            raise DownloadError(
-                f"MANUAL STEP: download FRED-MD vintage {vintage} from {fm['landing_page']} "
-                f"(Historical vintages zip) and save it as data/raw/{name}."
-            )
+    vintage = fm["replication_vintage"]
+    base = "https://www.stlouisfed.org"
+    html = _get(fm["landing_page"]).text.replace("&amp;", "&")
+
+    def is_fred_md(content: bytes) -> bool:
+        return content.lstrip(b"\xef\xbb\xbf")[:7].lower() == b"sasdate"
+
+    # latest vintage
+    name = "fredmd_current.csv"
+    if not _exists(raw, name, force):
+        links = re.findall(r'href="([^"]*/monthly/(\d{4}-(?:rev-)?\d{2})-md\.csv[^"]*)"', html, re.I)
+        if not links:
+            raise DownloadError(f"MANUAL STEP: download the latest FRED-MD csv from {fm['landing_page']} as data/raw/{name}")
+        url = links[0][0] if links[0][0].startswith("http") else base + links[0][0]
+        r = _get(url)
+        if not is_fred_md(r.content):
+            raise DownloadError(f"{url} did not return a FRED-MD csv")
+        _save(r.content, raw / name)
+        update_manifest(raw, name, url, f"FRED-MD monthly panel, vintage {links[0][1]}")
+
+    # replication vintage
+    name = f"fredmd_{vintage}.csv"
+    if _exists(raw, name, force):
+        return
+    zips = [z for z in re.findall(r'href="([^"]+\.zip[^"]*)"', html, re.I) if "vintages-of-fred-md" in z.lower() or "historical_fred-md" in z.lower()]
+    for z in zips:
+        zurl = z if z.startswith("http") else base + z
+        zf = zipfile.ZipFile(io.BytesIO(_get(zurl).content))
+        hit = [n for n in zf.namelist() if n.endswith(f"{vintage}.csv") and not n.startswith("__MACOSX")]
+        if hit and is_fred_md(zf.read(hit[0])):
+            _save(zf.read(hit[0]), raw / name)
+            update_manifest(raw, name, zurl + "#" + hit[0], f"FRED-MD vintage {vintage} from the historical-vintages zip")
+            return
+    raise DownloadError(
+        f"MANUAL STEP: download FRED-MD vintage {vintage} from {fm['landing_page']} "
+        f"(Historical vintages zip) and save it as data/raw/{name}."
+    )
 
 
 def download_bundesbank(cfg: dict, raw: Path, force: bool) -> None:
