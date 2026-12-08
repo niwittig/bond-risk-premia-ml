@@ -1,0 +1,179 @@
+# =============================================================================
+# Configuration for the Bianchi, Buechner & Tamoni (2021, RFS) replication
+# and the German Bund extension. Every script reads this file; nothing else is
+# hard-coded. Paths are relative to the repository root.
+# =============================================================================
+
+project:
+  seed: 20210201            # global seed (python, numpy, torch)
+  n_jobs: -1                # joblib workers for trees (-1 = all cores)
+  torch_threads: 4
+
+# fast_mode: fewer seeds, annual refits and smaller grids (~30 min on Colab CPU).
+# fast_mode: false is the full specification reported in the manuscript.
+fast_mode: false
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  results: results
+  tables: results/tables
+  figures: results/figures
+  forecasts: results/forecasts
+  robustness: results/robustness
+  papers: papers
+
+# --------------------------------------------------------------------------- #
+# Data sources (all downloaded by src/data/download.py)                       #
+# --------------------------------------------------------------------------- #
+data:
+  us_yield_source: liu_wu          # liu_wu (paper) | gsw (robustness)
+  liu_wu:
+    landing_page: https://sites.google.com/view/jingcynthiawu/yield-data
+    # If the automatic link discovery fails, download the monthly zero-coupon
+    # yield file manually from the landing page and save it as:
+    manual_filename: LW_monthly.xlsx
+  gsw:
+    url: https://www.federalreserve.gov/data/yield-curve-tables/feds200628.csv
+  fred_md:
+    landing_page: https://www.stlouisfed.org/research/economists/mccracken/fred-databases
+    current_url: https://files.stlouisfed.org/files/htdocs/fred-md/monthly/current.csv
+    # Vintage used for the replication (closest to the paper's data, 2019-01).
+    replication_vintage: "2019-01"
+    vintage_url_template: https://files.stlouisfed.org/files/htdocs/fred-md/monthly/{vintage}.csv
+  bundesbank:
+    url_template: "https://api.statistiken.bundesbank.de/rest/download/BBSIS/M.I.ZST.ZI.EUR.S1311.B.A604.R{nn}XX.R.A.A._Z._Z.A?format=csv&lang=en"
+    # Svensson spot rates are continuously compounded by construction of the
+    # Svensson (1994) functional form; verified against the series metadata in
+    # docs/DECISIONS.md. Set to "annual" to apply log(1 + y) instead.
+    compounding: continuous
+  ea_md_qd:
+    zenodo_search: https://zenodo.org/api/records?q=%22EA-MD-QD%22&sort=mostrecent&size=5
+    country: DE
+  recessions:
+    us_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id=USREC
+  paper:
+    landing_page: https://wrap.warwick.ac.uk/151797
+
+# --------------------------------------------------------------------------- #
+# Samples                                                                      #
+# --------------------------------------------------------------------------- #
+samples:
+  maturities: [2, 3, 4, 5, 6, 7, 8, 9, 10]   # targets rx^(n)
+  report_maturities: [2, 3, 4, 5, 7, 10]     # columns in the tables
+  horizon: 12                                # months (1-year holding period)
+  us_replication:
+    start: "1971-08"
+    end: "2018-12"            # last yield observation used
+    oos_first_origin: "1989-01"  # first forecast covers 1989:02-1990:01
+  us_extended:
+    start: "1971-08"
+    end: latest
+    oos_first_origin: "1989-01"
+    post_paper_first_realisation: "2019-01"   # 2019-latest evaluation window
+  de_yields:
+    start: earliest
+    end: latest
+    oos_first_origin: "1989-01"
+  de_macro:
+    start: earliest           # set by the EA-MD-QD Germany panel (~2000)
+    end: latest
+    min_train_obs: 96         # first origin = first date with >= 96 training targets
+  subperiods:
+    "1989-2007": ["1990-01", "2007-12"]
+    "2008-2018 (ZLB)": ["2008-01", "2018-12"]
+    "2019-latest": ["2019-01", "2100-12"]
+
+# --------------------------------------------------------------------------- #
+# Estimation design                                                            #
+# --------------------------------------------------------------------------- #
+validation:
+  val_fraction: 0.15          # chronological 85/15 split (paper)
+  embargo: 12                 # months dropped between train and validation
+  refit_on_full_window: true  # non-NN models: refit on train+val with tuned hyperparameters
+  window: expanding           # expanding | rolling
+  rolling_years: 20
+
+refit_every:                  # months between re-estimations (paper: 1)
+  linear: 1
+  trees: 12
+  nn: 12
+
+# --------------------------------------------------------------------------- #
+# Models and grids                                                             #
+# --------------------------------------------------------------------------- #
+models:
+  pcr_components: [3, 5, 10]
+  pls_components: [1, 2, 3, 4, 5]
+  ridge_alphas: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+  lasso_alphas: [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3]   # targets are standardised
+  enet_l1_ratios: [0.1, 0.5, 0.9]
+  gbrt_grid:
+    n_estimators: [100, 300]
+    max_depth: [1, 2, 3]
+    learning_rate: [0.01, 0.1]
+  rf_grid:
+    n_estimators: [300]
+    max_depth: [2, 4, 6]
+    max_features: [0.33, 1.0]
+    min_samples_leaf: [5]
+  ert_grid:
+    n_estimators: [300]
+    max_depth: [2, 4, 6]
+    max_features: [0.33, 1.0]
+    min_samples_leaf: [5]
+  nn:
+    seeds: 10                 # members averaged at every re-estimation (>= 10)
+    lr: [0.001, 0.01]
+    penalty: [0.00001, 0.0001, 0.001, 0.01]   # L1 and L2 strength (elastic)
+    dropout: [0.1, 0.3]
+    batch_size: 32
+    max_epochs: 500
+    patience: 20
+    # Architectures. Yields-only nets take the 10 forward rates.
+    yields_only:
+      nn_1l: [3]
+      nn_2l: [5, 3]
+      nn_3l: [7, 5, 3]
+    # Macro nets: forward rates enter through their own small sub-net and the
+    # macro block through a hidden layer (dense) or one sub-net per group.
+    macro:
+      nn_macro_dense: {macro_hidden: [32], fwd_hidden: [3]}
+      nn_group_ens: {group_hidden: [1], fwd_hidden: [3]}
+      # Germany short macro sample: smaller net, stronger regularisation
+      nn_group_ens_small: {group_hidden: [1], fwd_hidden: [2], penalty: [0.001, 0.01, 0.1], dropout: [0.3, 0.5]}
+
+# The model list run for each experiment (keys used in file names).
+experiments:
+  yields_models: [hist_mean, cp, pcr3, pcr5, pcr10, pls, ridge, lasso, enet, gbrt, rf, ert, nn_1l, nn_2l, nn_3l]
+  macro_models: [pls, ridge, lasso, enet, gbrt, rf, ert, nn_macro_dense, nn_group_ens]
+  extension_models: [hist_mean, cp, pcr3, enet, rf, nn_1l, nn_group_ens]
+  de_macro_models: [hist_mean, cp, pcr3, enet, rf, nn_1l, nn_group_ens_small]
+
+# --------------------------------------------------------------------------- #
+# Economic evaluation                                                          #
+# --------------------------------------------------------------------------- #
+economic:
+  gamma: 5
+  gamma_grid: [3, 5, 10]
+  weight_bounds: [-1.0, 2.0]
+  ewma_alpha: 0.05
+  tc_bps: [2, 5, 10]
+  strategy_maturity: 10
+
+inference:
+  nw_lags: 12
+
+# --------------------------------------------------------------------------- #
+# fast_mode overrides (applied on top of everything above)                     #
+# --------------------------------------------------------------------------- #
+fast_overrides:
+  refit_every: {linear: 12, trees: 24, nn: 24}
+  models:
+    ridge_alphas: [0.01, 1.0, 100.0]
+    lasso_alphas: [0.001, 0.01, 0.1]
+    enet_l1_ratios: [0.5]
+    gbrt_grid: {n_estimators: [100], max_depth: [2], learning_rate: [0.1]}
+    rf_grid: {n_estimators: [100], max_depth: [4], max_features: [0.33], min_samples_leaf: [5]}
+    ert_grid: {n_estimators: [100], max_depth: [4], max_features: [0.33], min_samples_leaf: [5]}
+    nn: {seeds: 3, lr: [0.01], penalty: [0.0001, 0.001], dropout: [0.1], max_epochs: 200, patience: 10}

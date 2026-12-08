@@ -1,0 +1,28 @@
+# Values reported in Bianchi, Buechner & Tamoni (2021, RFS), used ONLY for Table R3
+# (replication fidelity). R2_oos in percent, keyed by our model names and maturity
+# (2, 3, 4, 5, 7, 10 or EW). Copy them from the paper's Table 1 (yields only) and
+# Table 2 (yields + macro). Leave a value as null if the paper does not report it;
+# never estimate or guess a value. Source page/table goes in the comment.
+yields:          # Table 1
+  cp:    {2: null, 4: null, 7: null, 10: null}
+  pcr3:  {2: null, 4: null, 7: null, 10: null}
+  pls:   {2: null, 4: null, 7: null, 10: null}
+  ridge: {2: null, 4: null, 7: null, 10: null}
+  lasso: {2: null, 4: null, 7: null, 10: null}
+  enet:  {2: null, 4: null, 7: null, 10: null}
+  gbrt:  {2: null, 4: null, 7: null, 10: null}
+  rf:    {2: null, 4: null, 7: null, 10: null}
+  ert:   {2: null, 4: null, 7: null, 10: null}
+  nn_1l: {2: null, 4: null, 7: null, 10: null}
+  nn_2l: {2: null, 4: null, 7: null, 10: null}
+  nn_3l: {2: null, 4: null, 7: null, 10: null}
+macro:           # Table 2
+  pls:   {2: null, 4: null, 7: null, 10: null}
+  ridge: {2: null, 4: null, 7: null, 10: null}
+  lasso: {2: null, 4: null, 7: null, 10: null}
+  enet:  {2: null, 4: null, 7: null, 10: null}
+  gbrt:  {2: null, 4: null, 7: null, 10: null}
+  rf:    {2: null, 4: null, 7: null, 10: null}
+  ert:   {2: null, 4: null, 7: null, 10: null}
+  nn_macro_dense: {2: null, 4: null, 7: null, 10: null}
+  nn_group_ens:   {2: null, 4: null, 7: null, 10: null}
