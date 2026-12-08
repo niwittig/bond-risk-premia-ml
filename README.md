@@ -42,8 +42,8 @@ are cached in `results/forecasts/`, so re-running only re-does what is missing
 
 | Mode | What changes | Runtime (4-core CPU) |
 |---|---|---|
-| `--fast` | 3 seeds, refits every 12–24 months, small grids | ~10 min on synthetic-size data (measured); see `results_fast/runtime_log.json` |
-| full | 10 seeds, linear models refit monthly, trees/NNs every 12 months, full grids | see `results/runtime_log.json` |
+| `--fast` | 3 seeds, refits every 12–24 months, small grids | 9 min on the real data (measured 2026-12-08, 4 cores) |
+| full | 10 seeds, linear models refit monthly, trees/NNs every 12 months, full grids | about 4 h on 4 cores (stage times in `results/runtime_log.json`) |
 
 ## Data sources
 

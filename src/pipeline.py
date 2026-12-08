@@ -12,6 +12,9 @@ F  Robustness: refit frequency, macro lag, GSW yields, rolling window (seed
    sensitivity, sub-periods, gamma and transaction costs come from A/B in report.py).
 G  Interpretability: permutation importance by macro group (group-ensemble NN and
    random forest) and SHAP (random forest).
+H  Diagnostic: the same models trained with an overlapping-target look-ahead
+   (targets not yet realised at the origin), to measure how much such a leak would
+   raise R2_oos. Never used for any reported result other than that table.
 
 Usage::
 
@@ -158,14 +161,26 @@ def stage_g(cfg: dict, force: bool) -> None:
     rob.mkdir(exist_ok=True)
 
 
-STAGES = {"A": stage_a, "B": stage_b, "C": stage_c, "D": stage_d, "E": stage_e, "F": stage_f, "G": stage_g}
+def stage_h(cfg: dict, force: bool) -> None:
+    """Look-ahead diagnostic on the US replication sample (see module docstring)."""
+    ds = load_dataset("us_rep", cfg["paths"]["processed"])
+    mats = cfg["samples"]["maturities"]
+    first = cfg["samples"]["us_replication"]["oos_first_origin"]
+    dy, dm = make_design(ds, "yields", mats), make_design(ds, "macro", mats)
+    for m in ("pcr3", "enet", "rf", "nn_1l"):
+        cached_forecasts(cfg, "us", m, "yields", dy, first, tag="_lookahead", lookahead=True, force=force)
+    for m in ("rf", "nn_group_ens"):
+        cached_forecasts(cfg, "us", m, "macro", dm, first, tag="_lookahead", lookahead=True, force=force)
+
+
+STAGES = {"A": stage_a, "B": stage_b, "C": stage_c, "D": stage_d, "E": stage_e, "F": stage_f, "G": stage_g, "H": stage_h}
 
 
 def main(argv: list[str] | None = None) -> None:
     """Command-line entry point."""
     setup_logging()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stages", nargs="*", default=list("ABCDEF"))
+    ap.add_argument("--stages", nargs="*", default=list("ABCDEFH"))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--fast", action="store_true", help="fast_mode (overrides config)")
     args = ap.parse_args(argv)

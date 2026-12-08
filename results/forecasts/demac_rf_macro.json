@@ -1,0 +1,192 @@
+{
+ "refit_every": 12,
+ "refits": [
+  {
+   "refit_origin": "2009-02-28",
+   "n_train": 70,
+   "n_val": 15,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2010-02-28",
+   "n_train": 81,
+   "n_val": 16,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2011-02-28",
+   "n_train": 91,
+   "n_val": 18,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2012-02-29",
+   "n_train": 101,
+   "n_val": 20,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2013-02-28",
+   "n_train": 111,
+   "n_val": 22,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2014-02-28",
+   "n_train": 121,
+   "n_val": 24,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2015-02-28",
+   "n_train": 132,
+   "n_val": 25,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2016-02-29",
+   "n_train": 142,
+   "n_val": 27,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2017-02-28",
+   "n_train": 152,
+   "n_val": 29,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2018-02-28",
+   "n_train": 162,
+   "n_val": 31,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2019-02-28",
+   "n_train": 172,
+   "n_val": 33,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2020-02-29",
+   "n_train": 183,
+   "n_val": 34,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2021-02-28",
+   "n_train": 193,
+   "n_val": 36,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 2,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2022-02-28",
+   "n_train": 203,
+   "n_val": 38,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2023-02-28",
+   "n_train": 213,
+   "n_val": 40,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 0.33,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2024-02-29",
+   "n_train": 223,
+   "n_val": 42,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  },
+  {
+   "refit_origin": "2025-02-28",
+   "n_train": 234,
+   "n_val": 43,
+   "chosen": {
+    "n_estimators": 300,
+    "max_depth": 6,
+    "max_features": 1.0,
+    "min_samples_leaf": 5
+   }
+  }
+ ]
+}

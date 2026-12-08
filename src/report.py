@@ -502,6 +502,21 @@ def robustness(rep: Reporter) -> None:
         b, _ = r2_grid(rep, "us", ["cp", "pcr3", "enet", "nn_1l"], "yields")
         rep.save_table(pd.concat([b.rename(index=lambda i: f"{i} - expanding"), a.rename(index=lambda i: f"{i} - rolling 20y")]),
                        "rolling_window", "Expanding vs 20-year rolling estimation window.", robustness=True)
+    # look-ahead diagnostic (stage H)
+    parts = []
+    for pred, models in (("yields", ["pcr3", "enet", "rf", "nn_1l"]), ("macro", ["rf", "nn_group_ens"])):
+        a, _ = r2_grid(rep, "us", models, pred, tag="_lookahead")
+        if a.empty:
+            continue
+        b, _ = r2_grid(rep, "us", models, pred)
+        parts += [b.rename(index=lambda i, p=pred: f"{i} [{p}] - no look-ahead (main)"),
+                  a.rename(index=lambda i, p=pred: f"{i} [{p}] - WITH look-ahead")]
+    if parts:
+        rep.save_table(pd.concat(parts), "lookahead_diagnostic",
+                       "DIAGNOSTIC. R2_oos (%) when models are (wrongly) trained on 12-month targets that are not "
+                       "yet realised at the forecast origin and without the embargo, next to the main, leak-free "
+                       "results. Measures how much an overlapping-target look-ahead would inflate R2_oos.",
+                       robustness=True)
     # gamma grid
     ds = load_dataset("us_rep", cfg["paths"]["processed"])
     sel = rep.facts.get("us_sel", {})

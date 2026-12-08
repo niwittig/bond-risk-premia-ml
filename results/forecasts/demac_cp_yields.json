@@ -1,0 +1,1205 @@
+{
+ "refit_every": 1,
+ "refits": [
+  {
+   "refit_origin": "2009-02-28",
+   "n_train": 70,
+   "n_val": 15,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-03-31",
+   "n_train": 71,
+   "n_val": 15,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-04-30",
+   "n_train": 72,
+   "n_val": 15,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-05-31",
+   "n_train": 73,
+   "n_val": 15,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-06-30",
+   "n_train": 74,
+   "n_val": 15,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-07-31",
+   "n_train": 75,
+   "n_val": 15,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-08-31",
+   "n_train": 76,
+   "n_val": 15,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-09-30",
+   "n_train": 76,
+   "n_val": 16,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-10-31",
+   "n_train": 77,
+   "n_val": 16,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-11-30",
+   "n_train": 78,
+   "n_val": 16,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2009-12-31",
+   "n_train": 79,
+   "n_val": 16,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-01-31",
+   "n_train": 80,
+   "n_val": 16,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-02-28",
+   "n_train": 81,
+   "n_val": 16,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-03-31",
+   "n_train": 82,
+   "n_val": 16,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-04-30",
+   "n_train": 82,
+   "n_val": 17,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-05-31",
+   "n_train": 83,
+   "n_val": 17,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-06-30",
+   "n_train": 84,
+   "n_val": 17,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-07-31",
+   "n_train": 85,
+   "n_val": 17,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-08-31",
+   "n_train": 86,
+   "n_val": 17,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-09-30",
+   "n_train": 87,
+   "n_val": 17,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-10-31",
+   "n_train": 87,
+   "n_val": 18,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-11-30",
+   "n_train": 88,
+   "n_val": 18,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2010-12-31",
+   "n_train": 89,
+   "n_val": 18,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-01-31",
+   "n_train": 90,
+   "n_val": 18,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-02-28",
+   "n_train": 91,
+   "n_val": 18,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-03-31",
+   "n_train": 92,
+   "n_val": 18,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-04-30",
+   "n_train": 93,
+   "n_val": 18,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-05-31",
+   "n_train": 93,
+   "n_val": 19,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-06-30",
+   "n_train": 94,
+   "n_val": 19,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-07-31",
+   "n_train": 95,
+   "n_val": 19,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-08-31",
+   "n_train": 96,
+   "n_val": 19,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-09-30",
+   "n_train": 97,
+   "n_val": 19,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-10-31",
+   "n_train": 98,
+   "n_val": 19,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-11-30",
+   "n_train": 98,
+   "n_val": 20,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2011-12-31",
+   "n_train": 99,
+   "n_val": 20,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-01-31",
+   "n_train": 100,
+   "n_val": 20,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-02-29",
+   "n_train": 101,
+   "n_val": 20,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-03-31",
+   "n_train": 102,
+   "n_val": 20,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-04-30",
+   "n_train": 103,
+   "n_val": 20,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-05-31",
+   "n_train": 104,
+   "n_val": 20,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-06-30",
+   "n_train": 104,
+   "n_val": 21,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-07-31",
+   "n_train": 105,
+   "n_val": 21,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-08-31",
+   "n_train": 106,
+   "n_val": 21,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-09-30",
+   "n_train": 107,
+   "n_val": 21,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-10-31",
+   "n_train": 108,
+   "n_val": 21,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-11-30",
+   "n_train": 109,
+   "n_val": 21,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2012-12-31",
+   "n_train": 110,
+   "n_val": 21,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-01-31",
+   "n_train": 110,
+   "n_val": 22,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-02-28",
+   "n_train": 111,
+   "n_val": 22,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-03-31",
+   "n_train": 112,
+   "n_val": 22,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-04-30",
+   "n_train": 113,
+   "n_val": 22,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-05-31",
+   "n_train": 114,
+   "n_val": 22,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-06-30",
+   "n_train": 115,
+   "n_val": 22,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-07-31",
+   "n_train": 116,
+   "n_val": 22,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-08-31",
+   "n_train": 116,
+   "n_val": 23,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-09-30",
+   "n_train": 117,
+   "n_val": 23,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-10-31",
+   "n_train": 118,
+   "n_val": 23,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-11-30",
+   "n_train": 119,
+   "n_val": 23,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2013-12-31",
+   "n_train": 120,
+   "n_val": 23,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-01-31",
+   "n_train": 121,
+   "n_val": 23,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-02-28",
+   "n_train": 121,
+   "n_val": 24,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-03-31",
+   "n_train": 122,
+   "n_val": 24,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-04-30",
+   "n_train": 123,
+   "n_val": 24,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-05-31",
+   "n_train": 124,
+   "n_val": 24,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-06-30",
+   "n_train": 125,
+   "n_val": 24,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-07-31",
+   "n_train": 126,
+   "n_val": 24,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-08-31",
+   "n_train": 127,
+   "n_val": 24,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-09-30",
+   "n_train": 127,
+   "n_val": 25,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-10-31",
+   "n_train": 128,
+   "n_val": 25,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-11-30",
+   "n_train": 129,
+   "n_val": 25,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2014-12-31",
+   "n_train": 130,
+   "n_val": 25,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-01-31",
+   "n_train": 131,
+   "n_val": 25,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-02-28",
+   "n_train": 132,
+   "n_val": 25,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-03-31",
+   "n_train": 132,
+   "n_val": 26,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-04-30",
+   "n_train": 133,
+   "n_val": 26,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-05-31",
+   "n_train": 134,
+   "n_val": 26,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-06-30",
+   "n_train": 135,
+   "n_val": 26,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-07-31",
+   "n_train": 136,
+   "n_val": 26,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-08-31",
+   "n_train": 137,
+   "n_val": 26,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-09-30",
+   "n_train": 138,
+   "n_val": 26,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-10-31",
+   "n_train": 138,
+   "n_val": 27,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-11-30",
+   "n_train": 139,
+   "n_val": 27,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2015-12-31",
+   "n_train": 140,
+   "n_val": 27,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-01-31",
+   "n_train": 141,
+   "n_val": 27,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-02-29",
+   "n_train": 142,
+   "n_val": 27,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-03-31",
+   "n_train": 143,
+   "n_val": 27,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-04-30",
+   "n_train": 144,
+   "n_val": 27,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-05-31",
+   "n_train": 144,
+   "n_val": 28,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-06-30",
+   "n_train": 145,
+   "n_val": 28,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-07-31",
+   "n_train": 146,
+   "n_val": 28,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-08-31",
+   "n_train": 147,
+   "n_val": 28,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-09-30",
+   "n_train": 148,
+   "n_val": 28,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-10-31",
+   "n_train": 149,
+   "n_val": 28,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-11-30",
+   "n_train": 150,
+   "n_val": 28,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2016-12-31",
+   "n_train": 150,
+   "n_val": 29,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-01-31",
+   "n_train": 151,
+   "n_val": 29,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-02-28",
+   "n_train": 152,
+   "n_val": 29,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-03-31",
+   "n_train": 153,
+   "n_val": 29,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-04-30",
+   "n_train": 154,
+   "n_val": 29,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-05-31",
+   "n_train": 155,
+   "n_val": 29,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-06-30",
+   "n_train": 155,
+   "n_val": 30,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-07-31",
+   "n_train": 156,
+   "n_val": 30,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-08-31",
+   "n_train": 157,
+   "n_val": 30,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-09-30",
+   "n_train": 158,
+   "n_val": 30,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-10-31",
+   "n_train": 159,
+   "n_val": 30,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-11-30",
+   "n_train": 160,
+   "n_val": 30,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2017-12-31",
+   "n_train": 161,
+   "n_val": 30,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-01-31",
+   "n_train": 161,
+   "n_val": 31,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-02-28",
+   "n_train": 162,
+   "n_val": 31,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-03-31",
+   "n_train": 163,
+   "n_val": 31,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-04-30",
+   "n_train": 164,
+   "n_val": 31,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-05-31",
+   "n_train": 165,
+   "n_val": 31,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-06-30",
+   "n_train": 166,
+   "n_val": 31,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-07-31",
+   "n_train": 166,
+   "n_val": 32,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-08-31",
+   "n_train": 167,
+   "n_val": 32,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-09-30",
+   "n_train": 168,
+   "n_val": 32,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-10-31",
+   "n_train": 169,
+   "n_val": 32,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-11-30",
+   "n_train": 170,
+   "n_val": 32,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2018-12-31",
+   "n_train": 171,
+   "n_val": 32,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-01-31",
+   "n_train": 172,
+   "n_val": 32,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-02-28",
+   "n_train": 172,
+   "n_val": 33,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-03-31",
+   "n_train": 173,
+   "n_val": 33,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-04-30",
+   "n_train": 174,
+   "n_val": 33,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-05-31",
+   "n_train": 175,
+   "n_val": 33,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-06-30",
+   "n_train": 176,
+   "n_val": 33,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-07-31",
+   "n_train": 177,
+   "n_val": 33,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-08-31",
+   "n_train": 178,
+   "n_val": 33,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-09-30",
+   "n_train": 178,
+   "n_val": 34,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-10-31",
+   "n_train": 179,
+   "n_val": 34,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-11-30",
+   "n_train": 180,
+   "n_val": 34,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2019-12-31",
+   "n_train": 181,
+   "n_val": 34,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-01-31",
+   "n_train": 182,
+   "n_val": 34,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-02-29",
+   "n_train": 183,
+   "n_val": 34,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-03-31",
+   "n_train": 184,
+   "n_val": 34,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-04-30",
+   "n_train": 184,
+   "n_val": 35,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-05-31",
+   "n_train": 185,
+   "n_val": 35,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-06-30",
+   "n_train": 186,
+   "n_val": 35,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-07-31",
+   "n_train": 187,
+   "n_val": 35,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-08-31",
+   "n_train": 188,
+   "n_val": 35,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-09-30",
+   "n_train": 189,
+   "n_val": 35,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-10-31",
+   "n_train": 189,
+   "n_val": 36,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-11-30",
+   "n_train": 190,
+   "n_val": 36,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2020-12-31",
+   "n_train": 191,
+   "n_val": 36,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-01-31",
+   "n_train": 192,
+   "n_val": 36,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-02-28",
+   "n_train": 193,
+   "n_val": 36,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-03-31",
+   "n_train": 194,
+   "n_val": 36,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-04-30",
+   "n_train": 195,
+   "n_val": 36,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-05-31",
+   "n_train": 195,
+   "n_val": 37,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-06-30",
+   "n_train": 196,
+   "n_val": 37,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-07-31",
+   "n_train": 197,
+   "n_val": 37,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-08-31",
+   "n_train": 198,
+   "n_val": 37,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-09-30",
+   "n_train": 199,
+   "n_val": 37,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-10-31",
+   "n_train": 200,
+   "n_val": 37,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-11-30",
+   "n_train": 200,
+   "n_val": 38,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2021-12-31",
+   "n_train": 201,
+   "n_val": 38,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-01-31",
+   "n_train": 202,
+   "n_val": 38,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-02-28",
+   "n_train": 203,
+   "n_val": 38,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-03-31",
+   "n_train": 204,
+   "n_val": 38,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-04-30",
+   "n_train": 205,
+   "n_val": 38,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-05-31",
+   "n_train": 206,
+   "n_val": 38,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-06-30",
+   "n_train": 206,
+   "n_val": 39,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-07-31",
+   "n_train": 207,
+   "n_val": 39,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-08-31",
+   "n_train": 208,
+   "n_val": 39,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-09-30",
+   "n_train": 209,
+   "n_val": 39,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-10-31",
+   "n_train": 210,
+   "n_val": 39,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-11-30",
+   "n_train": 211,
+   "n_val": 39,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2022-12-31",
+   "n_train": 212,
+   "n_val": 39,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-01-31",
+   "n_train": 212,
+   "n_val": 40,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-02-28",
+   "n_train": 213,
+   "n_val": 40,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-03-31",
+   "n_train": 214,
+   "n_val": 40,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-04-30",
+   "n_train": 215,
+   "n_val": 40,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-05-31",
+   "n_train": 216,
+   "n_val": 40,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-06-30",
+   "n_train": 217,
+   "n_val": 40,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-07-31",
+   "n_train": 218,
+   "n_val": 40,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-08-31",
+   "n_train": 218,
+   "n_val": 41,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-09-30",
+   "n_train": 219,
+   "n_val": 41,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-10-31",
+   "n_train": 220,
+   "n_val": 41,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-11-30",
+   "n_train": 221,
+   "n_val": 41,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2023-12-31",
+   "n_train": 222,
+   "n_val": 41,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-01-31",
+   "n_train": 223,
+   "n_val": 41,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-02-29",
+   "n_train": 223,
+   "n_val": 42,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-03-31",
+   "n_train": 224,
+   "n_val": 42,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-04-30",
+   "n_train": 225,
+   "n_val": 42,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-05-31",
+   "n_train": 226,
+   "n_val": 42,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-06-30",
+   "n_train": 227,
+   "n_val": 42,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-07-31",
+   "n_train": 228,
+   "n_val": 42,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-08-31",
+   "n_train": 229,
+   "n_val": 42,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-09-30",
+   "n_train": 229,
+   "n_val": 43,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-10-31",
+   "n_train": 230,
+   "n_val": 43,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-11-30",
+   "n_train": 231,
+   "n_val": 43,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2024-12-31",
+   "n_train": 232,
+   "n_val": 43,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-01-31",
+   "n_train": 233,
+   "n_val": 43,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-02-28",
+   "n_train": 234,
+   "n_val": 43,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-03-31",
+   "n_train": 234,
+   "n_val": 44,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-04-30",
+   "n_train": 235,
+   "n_val": 44,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-05-31",
+   "n_train": 236,
+   "n_val": 44,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-06-30",
+   "n_train": 237,
+   "n_val": 44,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-07-31",
+   "n_train": 238,
+   "n_val": 44,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-08-31",
+   "n_train": 239,
+   "n_val": 44,
+   "chosen": {}
+  },
+  {
+   "refit_origin": "2025-09-30",
+   "n_train": 240,
+   "n_val": 44,
+   "chosen": {}
+  }
+ ]
+}

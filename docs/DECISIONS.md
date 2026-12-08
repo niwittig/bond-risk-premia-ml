@@ -136,3 +136,12 @@ Sources of difference between our numbers and BBT's Tables 1–2 (Table R3):
 6. **Embargo** of 12 months between training and validation (BBT: none described).
 7. **PLS and CP** have no directly comparable row in BBT Table 1 (PLS uses fixed 3 or 5
    components there; there is no CP row) and are left blank in Table R3.
+
+## 4. Implementation notes from the real-data run (2026-12-08)
+
+- Lasso and elastic net tune the penalty along one warm-started coordinate-descent path
+  (`sklearn.linear_model.enet_path`) per l1-ratio; this solves the same problems as fitting
+  each alpha separately (checked: identical choices and forecasts) and is about 4x faster.
+- Stage H (`src.pipeline`, table `robustness/lookahead_diagnostic`) re-runs six models with
+  an overlapping-target look-ahead on purpose, to measure how much such a leak inflates
+  R²_oos. It is a diagnostic only; no other table uses it.

@@ -51,10 +51,10 @@ def build_model(name: str, cfg: dict) -> ForecastModel:
     if name.startswith("pcr"):
         return PCR(name, k=int(name[3:]))
     if name == "pls":
-        return PLS(name, components=m["pls_components"])
+        return PLS(name, components=m["pls_components"], n_jobs=cfg["project"]["n_jobs"])
     if name in ("ridge", "lasso", "enet"):
         return Penalized(name, kind=name, ridge_alphas=m["ridge_alphas"], lasso_alphas=m["lasso_alphas"],
-                         enet_l1_ratios=m["enet_l1_ratios"])
+                         enet_l1_ratios=m["enet_l1_ratios"], n_jobs=cfg["project"]["n_jobs"])
     if name in ("gbrt", "rf", "ert"):
         return TreeModel(name, kind=name, grid=m[f"{name}_grid"], seed=seed, n_jobs=cfg["project"]["n_jobs"])
     if name.startswith("nn_"):
@@ -139,7 +139,8 @@ def split_train_val(rows: np.ndarray, val_fraction: float, embargo: int) -> tupl
 def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
                   last_origin: str | None = None, refit_every: int | None = None,
                   window: str | None = None, test_design: Design | None = None,
-                  keep_models: bool = False, min_train: int = 60) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
+                  keep_models: bool = False, min_train: int = 60,
+                  lookahead: bool = False) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
     """Produce out-of-sample forecasts for every origin from ``first_origin`` on.
 
     Parameters
@@ -152,6 +153,11 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
         Override the config values (robustness checks).
     keep_models:
         Return the fitted models (for permutation importance / SHAP).
+    lookahead:
+        DIAGNOSTIC ONLY (stage H). Train on every row dated before the origin, i.e. also
+        on the 11 most recent targets that are not yet realised at the origin, with no
+        embargo. This is the overlapping-target look-ahead a recursive design must avoid;
+        it is run only to measure how much such a leak would raise R2_oos.
 
     Returns
     -------
@@ -175,11 +181,11 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
     rows_out, fitted, chosen_log = [], [], []
     model, mu_x, sd_x, refit_at = None, None, None, None
     for i, T in enumerate(origins):
-        rows = training_rows(dates_tr, y_ok, T, h, window, v["rolling_years"])
+        rows = training_rows(dates_tr, y_ok, T, 1 if lookahead else h, window, v["rolling_years"])
         if len(rows) < min_train:
             continue
         if model is None or (i - refit_idx) >= k:
-            tr, va = split_train_val(rows, v["val_fraction"], v["embargo"])
+            tr, va = split_train_val(rows, v["val_fraction"], 0 if lookahead else v["embargo"])
             mu_x = Xtr_all[rows].mean(axis=0)
             sd_x = Xtr_all[rows].std(axis=0)
             sd_x[sd_x == 0] = 1.0

@@ -1,0 +1,8 @@
+strategy,ann_return_pct,ann_vol_pct,sharpe,max_drawdown_pct,turnover_ann,avg_weight,n_months,sharpe_net_2bp,ann_return_net_2bp_pct,sharpe_net_5bp,ann_return_net_5bp_pct,sharpe_net_10bp,ann_return_net_10bp_pct
+Cochrane-Piazzesi,0.957,6.294,0.152,-22.029,0.758,-0.291,337,0.15,0.942,0.146,0.919,0.14,0.881
+Best linear: Lasso,1.671,5.742,0.291,-16.778,0.488,0.121,337,0.289,1.661,0.287,1.647,0.283,1.622
+Best tree: Boosted trees (macro),2.046,6.062,0.338,-18.002,0.757,0.239,337,0.335,2.031,0.331,2.009,0.325,1.971
+Best NN yields: NN 3 layers (3-3-3),1.213,4.419,0.275,-17.632,0.331,0.259,337,0.273,1.206,0.271,1.197,0.267,1.18
+Best NN macro: NN group ensemble,3.224,9.457,0.341,-17.089,0.614,0.361,337,0.34,3.211,0.338,3.193,0.334,3.162
+EH (historical mean),2.141,6.571,0.326,-11.947,0.155,0.492,337,0.325,2.138,0.325,2.134,0.324,2.126
+Buy & hold,4.673,9.019,0.518,-17.188,0.036,1.0,337,0.518,4.672,0.518,4.671,0.518,4.669

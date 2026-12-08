@@ -1,0 +1,10 @@
+group,importance_r2_drop,n_series,rank
+Money & credit,1.269858025540963,14,1
+Forward rates,0.30634514333547425,10,2
+Housing,0.009394546226230555,10,3
+Prices,0.0037687672258166272,20,4
+Stock market,0.0011206539740737376,3,5
+Labor market,-0.0022730122328630475,31,6
+Interest & exchange rates,-0.00750387202594568,21,7
+"Consumption, orders & inventories",-0.01201317120213512,5,8
+Output & income,-0.013755315199860696,16,9
