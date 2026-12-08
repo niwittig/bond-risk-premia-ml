@@ -63,8 +63,11 @@ class EnsembleLinear(nn.Module):
 class EnsembleNet(nn.Module):
     """Batched multi-branch network: E members, shared architecture, independent weights."""
 
-    def __init__(self, E: int, branches: list[Branch], n_out: int, dropout: torch.Tensor, seed: int):
+    def __init__(self, E: int, branches: list[Branch], n_out: int, dropout: torch.Tensor, seed: int,
+                 batch_norm: bool = False):
         super().__init__()
+        self.batch_norm = batch_norm
+        self.bn = nn.ParameterList()
         gen = torch.Generator().manual_seed(seed)
         self.branches = branches
         self.layers = nn.ModuleList()
@@ -84,21 +87,41 @@ class EnsembleNet(nn.Module):
                 mods.append(EnsembleLinear(E, d_in, d_out, mask if len(blocks) > 1 else None, gen))
                 d_in, sizes_in = d_out, [h] * len(blocks)
             self.layers.append(nn.ModuleList(mods))
+            if batch_norm:  # per-member scale/shift and running moments, shape (E, 1, d)
+                k = len(self.layers) - 1
+                self.bn.append(nn.Parameter(torch.ones(E, 1, d_in)))
+                self.bn.append(nn.Parameter(torch.zeros(E, 1, d_in)))
+                self.register_buffer(f"bn_rm{k}", torch.zeros(E, 1, d_in))
+                self.register_buffer(f"bn_rv{k}", torch.ones(E, 1, d_in))
             width += d_in
         self.out = EnsembleLinear(E, width, n_out, None, gen)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """x: (E, B, p) -> (E, B, n_out)."""
         hs = []
-        for br, mods in zip(self.branches, self.layers):
+        for k, (br, mods) in enumerate(zip(self.branches, self.layers)):
             h = x[:, :, br.cols]
-            for lin in mods:
+            for li, lin in enumerate(mods):
                 h = torch.relu(lin(h))
+                if self.batch_norm and li == len(mods) - 1:
+                    h = self._bn(k, h)
                 if self.training:
                     keep = (torch.rand_like(h) >= self.p).float()
                     h = h * keep / (1 - self.p)
             hs.append(h)
         return self.out(torch.cat(hs, dim=2))
+
+    def _bn(self, k: int, h: torch.Tensor) -> torch.Tensor:
+        """Batch normalisation of the last hidden layer of branch k (BBT App. E.4), per member."""
+        rm, rv = getattr(self, f"bn_rm{k}"), getattr(self, f"bn_rv{k}")
+        if self.training:
+            mu, var = h.mean(dim=1, keepdim=True), h.var(dim=1, unbiased=False, keepdim=True)
+            with torch.no_grad():
+                rm.mul_(0.9).add_(0.1 * mu)
+                rv.mul_(0.9).add_(0.1 * var)
+        else:
+            mu, var = rm, rv
+        return self.bn[2 * k] * (h - mu) / torch.sqrt(var + 1e-5) + self.bn[2 * k + 1]
 
     def penalty(self, lam: torch.Tensor) -> torch.Tensor:
         """Per-member elastic (L1 + L2) penalty on all weights (not biases): shape (E,)."""
@@ -111,15 +134,18 @@ class EnsembleNet(nn.Module):
 
 def train_ensemble(branches: list[Branch], Xtr: np.ndarray, Ztr: np.ndarray, Xva: np.ndarray, Zva: np.ndarray,
                    lam: np.ndarray, drop: np.ndarray, lr: float, batch: int, max_epochs: int, patience: int,
-                   seed: int) -> EnsembleNet:
+                   seed: int, optimizer: str = "adam", batch_norm: bool = False) -> EnsembleNet:
     """Train E members jointly with independent mini-batches and per-member early stopping.
 
     Returns the network with every member's weights restored to its best validation epoch.
     """
     E = len(lam)
     torch.manual_seed(seed)
-    net = EnsembleNet(E, branches, Ztr.shape[1], torch.tensor(drop, dtype=torch.float32), seed)
-    opt = torch.optim.Adam(net.parameters(), lr=lr)
+    net = EnsembleNet(E, branches, Ztr.shape[1], torch.tensor(drop, dtype=torch.float32), seed, batch_norm)
+    if optimizer == "sgd_nesterov":  # BBT App. E.4: SGD with Nesterov momentum
+        opt = torch.optim.SGD(net.parameters(), lr=lr, momentum=0.9, nesterov=True)
+    else:
+        opt = torch.optim.Adam(net.parameters(), lr=lr)
     xtr, ztr = torch.tensor(Xtr, dtype=torch.float32), torch.tensor(Ztr, dtype=torch.float32)
     xva = torch.tensor(Xva, dtype=torch.float32).expand(E, -1, -1)
     zva = torch.tensor(Zva, dtype=torch.float32)
@@ -147,7 +173,7 @@ def train_ensemble(branches: list[Branch], Xtr: np.ndarray, Ztr: np.ndarray, Xva
         since = torch.where(improved, torch.zeros_like(since), since + 1)
         if improved.any():
             for k, val in net.state_dict().items():
-                if k.endswith(".W") or k.endswith(".b"):
+                if k.endswith(".W") or k.endswith(".b") or k.startswith("bn"):
                     best_state[k][improved] = val[improved].detach().clone()
         if bool((since > patience).all()):
             break
@@ -182,7 +208,7 @@ class NeuralNet(ForecastModel):
             brs.append(Branch(order, list(p["group_hidden"]), blocks))
         return brs
 
-    def fit(self, Xtr, Ytr, Xva, Yva, refit_on_full=True, fwd_cols=None, groups=None, **kw):
+    def fit(self, Xtr, Ytr, Xva, Yva, refit_on_full=True, fwd_cols=None, groups=None, fixed=None, **kw):
         """Train every (lr, penalty, dropout) x seed member; keep the best configuration.
 
         ``fwd_cols`` are the forward-rate column positions in X and ``groups`` maps a
@@ -196,13 +222,17 @@ class NeuralNet(ForecastModel):
         fwd_cols = np.arange(Xtr.shape[1]) if fwd_cols is None else np.asarray(fwd_cols)
         self.branch_spec = self._branches(Xtr.shape[1], fwd_cols, groups)
         S = int(p["seeds"])
-        combos = list(itertools.product(p["penalty"], p["dropout"]))
+        if fixed:  # re-estimate weights only, with hyperparameters chosen at the last tuning date
+            combos, lrs = [(fixed["penalty"], fixed["dropout"])], [fixed["lr"]]
+        else:
+            combos, lrs = list(itertools.product(p["penalty"], p["dropout"])), list(p["lr"])
         results = []
-        for li, lr in enumerate(p["lr"]):
+        for li, lr in enumerate(lrs):
             lam = np.repeat([c[0] for c in combos], S)
             drop = np.repeat([c[1] for c in combos], S)
             net = train_ensemble(self.branch_spec, Xtr, ztr, Xva, zva, lam, drop, lr, p["batch_size"],
-                                 p["max_epochs"], p["patience"], seed=p.get("seed", 0) + 1000 * li)
+                                 p["max_epochs"], p["patience"], seed=p.get("seed", 0) + 1000 * li,
+                                 optimizer=p.get("optimizer", "adam"), batch_norm=p.get("batch_norm", False))
             with torch.no_grad():
                 pv = net(torch.tensor(Xva, dtype=torch.float32).expand(len(lam), -1, -1)).numpy()
             for ci, (pen, dr) in enumerate(combos):

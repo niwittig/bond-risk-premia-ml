@@ -36,6 +36,7 @@ NAMES = {
     "nn_1l": "NN 1 layer (3)", "nn_2l": "NN 2 layers (3-3)", "nn_3l": "NN 3 layers (3-3-3)",
     "nn_macro_dense": "NN dense macro (32)", "nn_group_ens": "NN group ensemble",
     "nn_group_ens_small": "NN group ensemble (small)",
+    "nn_group_ens_bbt": "NN group ensemble", "nn_1l_bbt": "NN 1 layer (3)",
 }
 FAMILY = {"cp": "lin", "pcr3": "lin", "pcr5": "lin", "pcr10": "lin", "pls": "lin", "ridge": "lin",
           "lasso": "lin", "enet": "lin", "gbrt": "tree", "rf": "tree", "ert": "tree"}
@@ -284,28 +285,37 @@ def us_replication(rep: Reporter) -> dict:
     rep.save_fig(fig, "fig_talk_r2_us", "TALK FIGURE. Out-of-sample R2 (%) of each model for the equal-weighted "
                  "bond portfolio, yields-only vs yields + macro.")
 
-    # importance
-    imp_path = rep.tables / "importance_nn_group_ens_us.csv"
-    if imp_path.exists():
-        imp = pd.read_csv(imp_path)
-        imp_rf = pd.read_csv(rep.tables / "importance_rf_us.csv") if (rep.tables / "importance_rf_us.csv").exists() else None
-        fig, ax = plt.subplots(figsize=(7.5, 4))
-        imp = imp.sort_values("importance_r2_drop")
-        ax.barh(imp["group"], 100 * imp["importance_r2_drop"], color=C[0], height=0.6, label="NN group ensemble")
-        if imp_rf is not None:
-            rf = imp_rf.set_index("group").reindex(imp["group"])
-            ax.barh(np.arange(len(imp)) + 0.3, 100 * rf["importance_r2_drop"].values, height=0.3, color=C[1],
-                    label="Random forest")
-        ax.set_xlabel("Drop in out-of-sample R² (pp) when the group is permuted")
-        ax.set_title("Which information drives the forecasts?", loc="left", fontsize=11)
-        ax.legend(fontsize=8)
-        rep.save_fig(fig, "fig_importance_groups_us", "Out-of-sample permutation importance by macro group (US, "
-                     "yields + macro).")
-        rep.captions.append(("tables/importance_nn_group_ens_us.csv", "Permutation importance by group, NN group ensemble (US)."))
-        if imp_rf is not None:
-            rep.captions.append(("tables/importance_rf_us.csv", "Permutation importance by group, random forest (US)."))
-        if (rep.tables / "shap_rf_us.csv").exists():
+    # importance. Main figure: random forest (permutation + SHAP). The group-ensemble NN's
+    # permutation importance is reported in its table only: it is dominated by one extreme
+    # observation (NONBORRES, Feb 2008, several hundred training standard deviations), so
+    # permuting the money & credit group moves that outlier into other months and the drop in
+    # R2 measures sensitivity to the outlier rather than predictive content.
+    rf_path, shap_path = rep.tables / "importance_rf_us.csv", rep.tables / "shap_rf_us.csv"
+    if rf_path.exists():
+        rf = pd.read_csv(rf_path).sort_values("importance_r2_drop")
+        ncols = 2 if shap_path.exists() else 1
+        fig, axes = plt.subplots(1, ncols, figsize=(9, 4), sharey=True)
+        axes = np.atleast_1d(axes)
+        axes[0].barh(rf["group"], 100 * rf["importance_r2_drop"], color=C[1], height=0.6)
+        axes[0].set_xlabel("Drop in OOS R² (pp) when permuted")
+        axes[0].set_title("Permutation importance", loc="left", fontsize=10)
+        if ncols == 2:
+            sh = pd.read_csv(shap_path).set_index("group").reindex(rf["group"])
+            axes[1].barh(rf["group"], sh["mean_abs_shap"].values, color=C[0], height=0.6)
+            axes[1].set_xlabel("Mean |SHAP| (standardised return units)")
+            axes[1].set_title("SHAP, last re-estimation", loc="left", fontsize=10)
+        fig.suptitle("Which information drives the random forest's forecasts? (US, yields + macro)",
+                     x=0.01, ha="left", fontsize=11)
+        rep.save_fig(fig, "fig_importance_groups_us", "Random forest (yields + macro, US): out-of-sample permutation "
+                     "importance by group and mean |SHAP| by group at the last re-estimation. The NN group "
+                     "ensemble's importance is in its table only (dominated by the NONBORRES 2008 outlier, see "
+                     "docs/DECISIONS.md).")
+        rep.captions.append(("tables/importance_rf_us.csv", "Permutation importance by group, random forest (US)."))
+        if shap_path.exists():
             rep.captions.append(("tables/shap_rf_us.csv", "Mean |SHAP| by group, random forest, last re-estimation (US)."))
+    if (rep.tables / "importance_nn_group_ens_us.csv").exists():
+        rep.captions.append(("tables/importance_nn_group_ens_us.csv", "Permutation importance by group, NN group "
+                             "ensemble (US). CAUTION: dominated by one outlier (NONBORRES, Feb 2008); see DECISIONS."))
 
     # recession vs expansion
     rows = []
@@ -502,6 +512,21 @@ def robustness(rep: Reporter) -> None:
         b, _ = r2_grid(rep, "us", ["cp", "pcr3", "enet", "nn_1l"], "yields")
         rep.save_table(pd.concat([b.rename(index=lambda i: f"{i} - expanding"), a.rename(index=lambda i: f"{i} - rolling 20y")]),
                        "rolling_window", "Expanding vs 20-year rolling estimation window.", robustness=True)
+    # main networks with BBT's own training settings (stage I)
+    parts = []
+    for pred, base in (("macro", "nn_group_ens"), ("yields", "nn_1l")):
+        a, _ = r2_grid(rep, "us", [f"{base}_bbt"], pred)
+        b, _ = r2_grid(rep, "us", [base], pred)
+        if a.empty or b.empty:
+            continue
+        parts += [b.rename(index=lambda i, p=pred: f"{i} [{p}] - our settings (Adam, annual refit)"),
+                  a.rename(index=lambda i, p=pred: f"{i} [{p}] - BBT settings (SGD+Nesterov, batch norm, monthly refit)")]
+    if parts:
+        rep.save_table(pd.concat(parts), "nn_bbt_training",
+                       "Main networks re-estimated with the paper's own training settings: SGD with Nesterov "
+                       "momentum, batch normalisation after the last ReLU layer, up to 1000 epochs, weights "
+                       "re-estimated every month, hyperparameters re-tuned every 5 years (BBT App. E.4, Table F.1). "
+                       "R2_oos (%), 1990:01-2018:12 realisations.", robustness=True)
     # look-ahead diagnostic (stage H)
     parts = []
     for pred, models in (("yields", ["pcr3", "enet", "rf", "nn_1l"]), ("macro", ["rf", "nn_group_ens"])):
@@ -577,10 +602,12 @@ def write_summary(rep: Reporter, runtime: dict) -> None:
                   *[f"- {i}: {v:.2f}" for i, v in t.items()], "",
                   "Strategy metrics (Sharpe gross/net, max drawdown, turnover) are in `tables/strategy_us_10y.md` and "
                   "`tables/strategy_us_EW.md`.", ""]
-    imp = rep.tables / "importance_nn_group_ens_us.csv"
+    imp = rep.tables / "importance_rf_us.csv"
     if imp.exists():
         t = pd.read_csv(imp).head(4)
-        lines += ["## 4. Most important predictor groups (NN group ensemble, OOS permutation)", "",
+        lines += ["## 4. Most important predictor groups (random forest, OOS permutation)", "",
+                  "_The NN group ensemble's permutation importance is not used: it is dominated by one outlier "
+                  "(NONBORRES, Feb 2008); see `docs/DECISIONS.md`._", "",
                   *[f"{r['rank']}. {r['group']} (R² drop {100 * r['importance_r2_drop']:.2f} pp)" for _, r in t.iterrows()], ""]
     lines += ["## 5. Runtime by stage (seconds)", "", *[f"- {k}: {v}" for k, v in runtime.items()], "",
               "## 6. Map of every table and figure", "", "| File | Caption |", "|---|---|",

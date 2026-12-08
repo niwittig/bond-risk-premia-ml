@@ -145,3 +145,13 @@ Sources of difference between our numbers and BBT's Tables 1–2 (Table R3):
 - Stage H (`src.pipeline`, table `robustness/lookahead_diagnostic`) re-runs six models with
   an overlapping-target look-ahead on purpose, to measure how much such a leak inflates
   R²_oos. It is a diagnostic only; no other table uses it.
+- Stage I (`robustness/nn_bbt_training`) re-estimates the two main networks with BBT's own
+  training settings (config `models.nn_bbt_training`): SGD with Nesterov momentum (0.9,
+  learning rate 0.01, not reported by BBT), batch normalisation after the last ReLU layer,
+  up to 1000 epochs, weights re-estimated every month, hyperparameters re-tuned every 60
+  months. One penalty for the whole network (BBT use 1e-4 on the forward-rate net).
+- Outlier: after the McCracken–Ng transformation (tcode 7), NONBORRES has one observation
+  (2008-02) several hundred pre-1989 standard deviations from its mean. We keep it (BBT's
+  balanced panel contains it too), but it makes permutation importance of the group-ensemble
+  NN uninformative; the importance figure therefore uses the random forest (permutation and
+  SHAP). Winsorising the macro panel is a natural extension we did not run.

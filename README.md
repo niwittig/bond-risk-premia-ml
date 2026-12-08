@@ -5,6 +5,33 @@ AI for Finance capstone (Type B, replication). We replicate **Bianchi, Büchner 
 and apply it to a new context: **German federal government bonds (Bunds)** and the US
 sample after the paper (2019–latest, including the 2022 rate shock).
 
+## For the grader: reproduce every table and figure in about 5 minutes
+
+**Colab:** open
+[`notebooks/capstone_colab.ipynb`](https://colab.research.google.com/github/niwittig/bond-risk-premia-ml/blob/main/notebooks/capstone_colab.ipynb)
+and choose *Runtime → Run all*. **Locally:**
+
+```bash
+git clone https://github.com/niwittig/bond-risk-premia-ml.git && cd bond-risk-premia-ml
+pip install -r requirements-colab.txt     # or requirements.txt for the exact pinned versions
+bash run_all.sh
+```
+
+What this does: the raw data snapshot (`data/raw/`, hashed in `MANIFEST.csv`) and every
+model's out-of-sample forecasts (`results/forecasts/`) are committed. The run rebuilds the
+panels from the raw files, runs the 35 tests, finds every forecast already saved, and
+recomputes all statistics, tables and figures from them into `results/` (identical to the
+committed ones). Nothing is downloaded and no model is re-estimated.
+
+To re-estimate every model from scratch (about 4 hours on 4 CPU cores):
+`python -m src.pipeline --force && python -m src.report`. Linear models and trees
+reproduce exactly (fixed seeds); neural-network forecasts can differ in the last decimals
+across machines and library versions. `bash run_all.sh --fast` is a 10-minute
+re-estimation with fewer seeds and refits (writes to `results_fast/`, not the reported numbers).
+
+Where the manuscript's numbers come from: `results/RESULTS_SUMMARY.md` (section 6 maps
+every table and figure to its file); narrative in `docs/RESULTS_NARRATIVE.md`.
+
 **Question.** Can machine learning forecast 1-year excess returns on 2–10-year government
 bonds better than the expectations hypothesis (constant risk premium) and classical linear
 predictors (Cochrane–Piazzesi, principal components), and is the improvement
@@ -23,8 +50,10 @@ Results: [`results/RESULTS_SUMMARY.md`](results/RESULTS_SUMMARY.md). Design choi
 
 **Google Colab (recommended).** Open
 [`notebooks/capstone_colab.ipynb`](https://colab.research.google.com/github/niwittig/bond-risk-premia-ml/blob/main/notebooks/capstone_colab.ipynb)
-and choose *Runtime → Run all*. It clones this repository, installs the pinned
-requirements and runs every stage, then shows the tables and figures.
+and choose *Runtime → Run all*. It clones this repository, installs the requirements
+(`requirements-colab.txt`), rebuilds every table and figure from the committed forecasts
+(about 5 minutes) and displays them. Set `REESTIMATE = True` in the first cell to
+re-estimate all models instead (about 4 hours).
 
 **Locally** (Python ≥ 3.11):
 

@@ -57,6 +57,12 @@ def build_model(name: str, cfg: dict) -> ForecastModel:
                          enet_l1_ratios=m["enet_l1_ratios"], n_jobs=cfg["project"]["n_jobs"])
     if name in ("gbrt", "rf", "ert"):
         return TreeModel(name, kind=name, grid=m[f"{name}_grid"], seed=seed, n_jobs=cfg["project"]["n_jobs"])
+    if name.startswith("nn_") and name.endswith("_bbt"):
+        # same architecture as the base model, trained with BBT's own settings (App. E.4, Table F.1)
+        model = build_model(name[:-4], cfg)
+        model.name = name
+        model.params.update(m["nn_bbt_training"])
+        return model
     if name.startswith("nn_"):
         nn = dict(m["nn"])
         arch = nn.pop("yields_only")
@@ -169,7 +175,8 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
     h = cfg["samples"]["horizon"]
     test = test_design or design
     model0 = build_model(model_name, cfg)
-    k = refit_every or cfg["refit_every"][model_family(model0)]
+    k = refit_every or model0.params.get("refit_every") or cfg["refit_every"][model_family(model0)]
+    cv_every = model0.params.get("cv_every")  # months between hyperparameter searches (None = every refit)
     window = window or v["window"]
     dates_tr = design.X.index
     y_ok = design.Y.notna().all(axis=1).values
@@ -180,6 +187,7 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
     Xtr_all, Ytr_all = design.X.values, design.Y.values
     rows_out, fitted, chosen_log = [], [], []
     model, mu_x, sd_x, refit_at = None, None, None, None
+    cv_idx = None
     for i, T in enumerate(origins):
         rows = training_rows(dates_tr, y_ok, T, 1 if lookahead else h, window, v["rolling_years"])
         if len(rows) < min_train:
@@ -190,9 +198,14 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
             sd_x = Xtr_all[rows].std(axis=0)
             sd_x[sd_x == 0] = 1.0
             Z = (Xtr_all - mu_x) / sd_x
+            fixed = None
+            if cv_every and model is not None and (i - cv_idx) < cv_every:
+                fixed = model.chosen
+            else:
+                cv_idx = i
             model = build_model(model_name, cfg)
             model.fit(Z[tr], Ytr_all[tr], Z[va], Ytr_all[va], refit_on_full=v["refit_on_full_window"],
-                      fwd_cols=design.fwd_cols, groups=design.groups)
+                      fwd_cols=design.fwd_cols, groups=design.groups, fixed=fixed)
             refit_idx, refit_at = i, T
             chosen_log.append({"refit_origin": str(T.date()), "n_train": len(tr), "n_val": len(va),
                                "chosen": _jsonable(model.chosen)})

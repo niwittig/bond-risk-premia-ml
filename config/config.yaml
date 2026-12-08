@@ -143,6 +143,12 @@ models:
       # Germany short macro sample: smaller net, stronger regularisation
       nn_group_ens_small: {group_hidden: [1], fwd_hidden: [2], penalty: [0.001, 0.01, 0.1], dropout: [0.3, 0.5]}
 
+  # BBT's own NN training (App. E.4, Table F.1), used by the "<model>_bbt" variants (stage I):
+  # SGD with Nesterov momentum, batch normalisation after the last ReLU layer, up to 1000
+  # epochs, weights re-estimated every month, hyperparameters re-tuned every 5 years.
+  nn_bbt_training: {optimizer: sgd_nesterov, batch_norm: true, max_epochs: 1000, lr: [0.01],
+                    refit_every: 1, cv_every: 60}
+
 # The model list run for each experiment (keys used in file names).
 experiments:
   yields_models: [hist_mean, cp, pcr3, pcr5, pcr10, pls, ridge, lasso, enet, gbrt, rf, ert, nn_1l, nn_2l, nn_3l]

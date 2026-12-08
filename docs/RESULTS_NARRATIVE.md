@@ -47,16 +47,26 @@ Clark–West.
 1. **Data vintages.** Liu–Wu yields are the 2025 release and FRED-MD is the 2019-01 vintage
    with 120 balanced series (BBT: 128); both differ from BBT's files. With GSW yields
    the group-ensemble NN improves to −5.3% EW but remains negative [`robustness/yield_source`].
-2. **Compute-driven deviations.** Trees and NNs are re-estimated every 12 months (BBT:
-   monthly); NNs use Adam without batch normalisation and at most 500 epochs; 10 seeds.
-   Monthly refitting helps ridge by about 7 pp EW (−42.2% annual vs −35.4% monthly), so
-   the refit gap may cost the non-linear models a few points, not the 30–50 pp gap
-   [`robustness/refit_frequency`].
-3. **Network instability.** NN results move by several points with the number of seeds
-   averaged (group ensemble: −26.3% with 1 seed, −31.3% with 5, −15.7% with 10), and the
-   group-ensemble's permutation importance is dominated by money & credit (R² drop of
-   127 pp), a sign that the net leans on drifting monetary aggregates
-   [`robustness/nn_seeds`, `tables/importance_nn_group_ens_us.csv`].
+2. **Compute-driven deviations, and why they do not explain the gap.** Our main runs
+   re-estimate trees and NNs every 12 months (BBT: monthly) and train NNs with Adam, no
+   batch normalisation and at most 500 epochs. Re-estimating the two main networks with the
+   paper's own settings (SGD with Nesterov momentum, batch normalisation, up to 1000 epochs,
+   monthly re-estimation, hyperparameters re-tuned every 5 years) makes them *worse*: the
+   group-ensemble NN goes from −15.7% to −20.7% EW and the NN 1 layer (3) from −18.5% to
+   −39.6%. Monthly refitting helps ridge by about 7 pp (−42.2% annual vs −35.4% monthly).
+   So these shortcuts cannot account for the 30–50 pp gap to the paper
+   [`robustness/nn_bbt_training`, `robustness/refit_frequency`].
+3. **Network instability and an influential outlier.** NN results move by several points
+   with the number of seeds averaged (group ensemble: −26.3% with 1 seed, −31.3% with 5,
+   −15.7% with 10). The macro panel contains one extreme observation: nonborrowed reserves
+   (NONBORRES) in February 2008, several hundred training standard deviations from its
+   mean after the McCracken–Ng transformation. Because of it, the group-ensemble NN's
+   permutation importance is meaningless (permuting money & credit moves the outlier into
+   other months: a 127 pp "drop"), so we interpret importance with the random forest
+   instead: forward rates (3.2 pp drop in R²_oos) and housing (1.7 pp) matter most out of
+   sample; by SHAP the forest leans on interest/exchange rates, labour market, housing and
+   forward rates [`robustness/nn_seeds`, `tables/importance_rf_us.csv`, `tables/shap_rf_us.csv`,
+   `figures/fig_importance_groups_us.png`].
 4. **Low power after 2018 and in the German macro sample.** 2019–2025 contains about seven
    non-overlapping annual returns; the German EA-MD-QD panel starts in 2000, so the first
    macro forecast is made in 2009 with 97 training targets [`tables/EXT_us_post2018_r2oos`,

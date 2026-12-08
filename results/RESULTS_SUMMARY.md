@@ -35,12 +35,14 @@ US yield source used: **liu_wu**. Predictors: 10 forward rates (yields-only) or 
 
 Strategy metrics (Sharpe gross/net, max drawdown, turnover) are in `tables/strategy_us_10y.md` and `tables/strategy_us_EW.md`.
 
-## 4. Most important predictor groups (NN group ensemble, OOS permutation)
+## 4. Most important predictor groups (random forest, OOS permutation)
 
-1. Money & credit (R² drop 126.99 pp)
-2. Forward rates (R² drop 30.63 pp)
-3. Housing (R² drop 0.94 pp)
-4. Prices (R² drop 0.38 pp)
+_The NN group ensemble's permutation importance is not used: it is dominated by one outlier (NONBORRES, Feb 2008); see `docs/DECISIONS.md`._
+
+1. Forward rates (R² drop 3.24 pp)
+2. Housing (R² drop 1.74 pp)
+3. Prices (R² drop 0.08 pp)
+4. Money & credit (R² drop 0.04 pp)
 
 ## 5. Runtime by stage (seconds)
 
@@ -51,7 +53,8 @@ Strategy metrics (Sharpe gross/net, max drawdown, turnover) are in `tables/strat
 - forecast stage E: 1749.2
 - forecast stage F: 2026.2
 - forecast stage H: 922.3
-- report: 47.8
+- report: 48.5
+- forecast stage I: 1185.2
 
 ## 6. Map of every table and figure
 
@@ -69,10 +72,10 @@ Strategy metrics (Sharpe gross/net, max drawdown, turnover) are in `tables/strat
 | `figures/fig_risk_premium_10y_us.png` | Out-of-sample 10-year risk-premium forecasts: best macro NN vs Cochrane-Piazzesi and the historical mean. Shaded: NBER recessions. |
 | `figures/fig_cum_strategy_us_10y.png` | Cumulative excess returns of the staggered 10-year timing strategies, gross of costs. |
 | `figures/fig_talk_r2_us.png` | TALK FIGURE. Out-of-sample R2 (%) of each model for the equal-weighted bond portfolio, yields-only vs yields + macro. |
-| `figures/fig_importance_groups_us.png` | Out-of-sample permutation importance by macro group (US, yields + macro). |
-| `tables/importance_nn_group_ens_us.csv` | Permutation importance by group, NN group ensemble (US). |
+| `figures/fig_importance_groups_us.png` | Random forest (yields + macro, US): out-of-sample permutation importance by group and mean |SHAP| by group at the last re-estimation. The NN group ensemble's importance is in its table only (dominated by the NONBORRES 2008 outlier, see docs/DECISIONS.md). |
 | `tables/importance_rf_us.csv` | Permutation importance by group, random forest (US). |
 | `tables/shap_rf_us.csv` | Mean |SHAP| by group, random forest, last re-estimation (US). |
+| `tables/importance_nn_group_ens_us.csv` | Permutation importance by group, NN group ensemble (US). CAUTION: dominated by one outlier (NONBORRES, Feb 2008); see DECISIONS. |
 | `tables/us_recession_expansion.csv / .md` | Error analysis: R2_oos (%) in NBER recessions vs expansions (realisation month). |
 | `tables/EXT_us_full_r2oos.csv / .md` | US extended sample: R2_oos (%), realisations 1990-latest (current FRED-MD). |
 | `tables/EXT_us_post2018_r2oos.csv / .md` | US post-publication window: R2_oos (%) for returns realised 2019-01 to latest (includes the 2022 rate shock). Low power: few non-overlapping years. |
@@ -92,6 +95,7 @@ Strategy metrics (Sharpe gross/net, max drawdown, turnover) are in `tables/strat
 | `robustness/macro_lag.csv / .md` | Macro release timing: macro predictors lagged by one month. |
 | `robustness/yield_source.csv / .md` | Yield source: main US curve vs Gurkaynak-Sack-Wright. |
 | `robustness/rolling_window.csv / .md` | Expanding vs 20-year rolling estimation window. |
+| `robustness/nn_bbt_training.csv / .md` | Main networks re-estimated with the paper's own training settings: SGD with Nesterov momentum, batch normalisation after the last ReLU layer, up to 1000 epochs, weights re-estimated every month, hyperparameters re-tuned every 5 years (BBT App. E.4, Table F.1). R2_oos (%), 1990:01-2018:12 realisations. |
 | `robustness/lookahead_diagnostic.csv / .md` | DIAGNOSTIC. R2_oos (%) when models are (wrongly) trained on 12-month targets that are not yet realised at the forecast origin and without the embargo, next to the main, leak-free results. Measures how much an overlapping-target look-ahead would inflate R2_oos. |
 | `robustness/cer_gamma.csv / .md` | CER gains (%) for risk aversion 3, 5, 10. |
 
@@ -144,16 +148,26 @@ Clark–West.
 1. **Data vintages.** Liu–Wu yields are the 2025 release and FRED-MD is the 2019-01 vintage
    with 120 balanced series (BBT: 128); both differ from BBT's files. With GSW yields
    the group-ensemble NN improves to −5.3% EW but remains negative [`robustness/yield_source`].
-2. **Compute-driven deviations.** Trees and NNs are re-estimated every 12 months (BBT:
-   monthly); NNs use Adam without batch normalisation and at most 500 epochs; 10 seeds.
-   Monthly refitting helps ridge by about 7 pp EW (−42.2% annual vs −35.4% monthly), so
-   the refit gap may cost the non-linear models a few points, not the 30–50 pp gap
-   [`robustness/refit_frequency`].
-3. **Network instability.** NN results move by several points with the number of seeds
-   averaged (group ensemble: −26.3% with 1 seed, −31.3% with 5, −15.7% with 10), and the
-   group-ensemble's permutation importance is dominated by money & credit (R² drop of
-   127 pp), a sign that the net leans on drifting monetary aggregates
-   [`robustness/nn_seeds`, `tables/importance_nn_group_ens_us.csv`].
+2. **Compute-driven deviations, and why they do not explain the gap.** Our main runs
+   re-estimate trees and NNs every 12 months (BBT: monthly) and train NNs with Adam, no
+   batch normalisation and at most 500 epochs. Re-estimating the two main networks with the
+   paper's own settings (SGD with Nesterov momentum, batch normalisation, up to 1000 epochs,
+   monthly re-estimation, hyperparameters re-tuned every 5 years) makes them *worse*: the
+   group-ensemble NN goes from −15.7% to −20.7% EW and the NN 1 layer (3) from −18.5% to
+   −39.6%. Monthly refitting helps ridge by about 7 pp (−42.2% annual vs −35.4% monthly).
+   So these shortcuts cannot account for the 30–50 pp gap to the paper
+   [`robustness/nn_bbt_training`, `robustness/refit_frequency`].
+3. **Network instability and an influential outlier.** NN results move by several points
+   with the number of seeds averaged (group ensemble: −26.3% with 1 seed, −31.3% with 5,
+   −15.7% with 10). The macro panel contains one extreme observation: nonborrowed reserves
+   (NONBORRES) in February 2008, several hundred training standard deviations from its
+   mean after the McCracken–Ng transformation. Because of it, the group-ensemble NN's
+   permutation importance is meaningless (permuting money & credit moves the outlier into
+   other months: a 127 pp "drop"), so we interpret importance with the random forest
+   instead: forward rates (3.2 pp drop in R²_oos) and housing (1.7 pp) matter most out of
+   sample; by SHAP the forest leans on interest/exchange rates, labour market, housing and
+   forward rates [`robustness/nn_seeds`, `tables/importance_rf_us.csv`, `tables/shap_rf_us.csv`,
+   `figures/fig_importance_groups_us.png`].
 4. **Low power after 2018 and in the German macro sample.** 2019–2025 contains about seven
    non-overlapping annual returns; the German EA-MD-QD panel starts in 2000, so the first
    macro forecast is made in 2009 with 97 training targets [`tables/EXT_us_post2018_r2oos`,

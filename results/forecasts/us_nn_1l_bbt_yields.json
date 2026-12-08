@@ -1,0 +1,3833 @@
+{
+ "refit_every": 1,
+ "refits": [
+  {
+   "refit_origin": "1989-01-31",
+   "n_train": 156,
+   "n_val": 30,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.7878058569389497
+   }
+  },
+  {
+   "refit_origin": "1989-02-28",
+   "n_train": 157,
+   "n_val": 30,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.6801120140105057
+   }
+  },
+  {
+   "refit_origin": "1989-03-31",
+   "n_train": 158,
+   "n_val": 30,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5358306841311166
+   }
+  },
+  {
+   "refit_origin": "1989-04-30",
+   "n_train": 159,
+   "n_val": 30,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.41917852848882725
+   }
+  },
+  {
+   "refit_origin": "1989-05-31",
+   "n_train": 160,
+   "n_val": 30,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.32944619341983505
+   }
+  },
+  {
+   "refit_origin": "1989-06-30",
+   "n_train": 161,
+   "n_val": 30,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.2524848877708825
+   }
+  },
+  {
+   "refit_origin": "1989-07-31",
+   "n_train": 161,
+   "n_val": 31,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.27956305115998203
+   }
+  },
+  {
+   "refit_origin": "1989-08-31",
+   "n_train": 162,
+   "n_val": 31,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.19716413309182648
+   }
+  },
+  {
+   "refit_origin": "1989-09-30",
+   "n_train": 163,
+   "n_val": 31,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.16424893880516314
+   }
+  },
+  {
+   "refit_origin": "1989-10-31",
+   "n_train": 164,
+   "n_val": 31,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.1535995711813856
+   }
+  },
+  {
+   "refit_origin": "1989-11-30",
+   "n_train": 165,
+   "n_val": 31,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.16073201425143277
+   }
+  },
+  {
+   "refit_origin": "1989-12-31",
+   "n_train": 166,
+   "n_val": 31,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.1654433920446319
+   }
+  },
+  {
+   "refit_origin": "1990-01-31",
+   "n_train": 166,
+   "n_val": 32,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.16660420322398195
+   }
+  },
+  {
+   "refit_origin": "1990-02-28",
+   "n_train": 167,
+   "n_val": 32,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.16727710069494026
+   }
+  },
+  {
+   "refit_origin": "1990-03-31",
+   "n_train": 168,
+   "n_val": 32,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.18549305167044944
+   }
+  },
+  {
+   "refit_origin": "1990-04-30",
+   "n_train": 169,
+   "n_val": 32,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.1818027135753565
+   }
+  },
+  {
+   "refit_origin": "1990-05-31",
+   "n_train": 170,
+   "n_val": 32,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.17496792187047866
+   }
+  },
+  {
+   "refit_origin": "1990-06-30",
+   "n_train": 171,
+   "n_val": 32,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.16934278557958393
+   }
+  },
+  {
+   "refit_origin": "1990-07-31",
+   "n_train": 172,
+   "n_val": 32,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.16444079018155938
+   }
+  },
+  {
+   "refit_origin": "1990-08-31",
+   "n_train": 172,
+   "n_val": 33,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.15733287011244948
+   }
+  },
+  {
+   "refit_origin": "1990-09-30",
+   "n_train": 173,
+   "n_val": 33,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.14672320772650801
+   }
+  },
+  {
+   "refit_origin": "1990-10-31",
+   "n_train": 174,
+   "n_val": 33,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.14003663789572704
+   }
+  },
+  {
+   "refit_origin": "1990-11-30",
+   "n_train": 175,
+   "n_val": 33,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.13828481020020106
+   }
+  },
+  {
+   "refit_origin": "1990-12-31",
+   "n_train": 176,
+   "n_val": 33,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.14533569990273126
+   }
+  },
+  {
+   "refit_origin": "1991-01-31",
+   "n_train": 177,
+   "n_val": 33,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.15196203742295364
+   }
+  },
+  {
+   "refit_origin": "1991-02-28",
+   "n_train": 178,
+   "n_val": 33,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.15342839419413137
+   }
+  },
+  {
+   "refit_origin": "1991-03-31",
+   "n_train": 178,
+   "n_val": 34,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.15865722084055384
+   }
+  },
+  {
+   "refit_origin": "1991-04-30",
+   "n_train": 179,
+   "n_val": 34,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.18421358929107365
+   }
+  },
+  {
+   "refit_origin": "1991-05-31",
+   "n_train": 180,
+   "n_val": 34,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.19903385905230392
+   }
+  },
+  {
+   "refit_origin": "1991-06-30",
+   "n_train": 181,
+   "n_val": 34,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.208574398522957
+   }
+  },
+  {
+   "refit_origin": "1991-07-31",
+   "n_train": 182,
+   "n_val": 34,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.20823794870395462
+   }
+  },
+  {
+   "refit_origin": "1991-08-31",
+   "n_train": 183,
+   "n_val": 34,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.22860857126043388
+   }
+  },
+  {
+   "refit_origin": "1991-09-30",
+   "n_train": 184,
+   "n_val": 34,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.23952345941564054
+   }
+  },
+  {
+   "refit_origin": "1991-10-31",
+   "n_train": 184,
+   "n_val": 35,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.2669988850135456
+   }
+  },
+  {
+   "refit_origin": "1991-11-30",
+   "n_train": 185,
+   "n_val": 35,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.2982254297834357
+   }
+  },
+  {
+   "refit_origin": "1991-12-31",
+   "n_train": 186,
+   "n_val": 35,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.3379137935489069
+   }
+  },
+  {
+   "refit_origin": "1992-01-31",
+   "n_train": 187,
+   "n_val": 35,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.3412123897551555
+   }
+  },
+  {
+   "refit_origin": "1992-02-29",
+   "n_train": 188,
+   "n_val": 35,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.36704609871217075
+   }
+  },
+  {
+   "refit_origin": "1992-03-31",
+   "n_train": 189,
+   "n_val": 35,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.3813988868409697
+   }
+  },
+  {
+   "refit_origin": "1992-04-30",
+   "n_train": 189,
+   "n_val": 36,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.39208570250307156
+   }
+  },
+  {
+   "refit_origin": "1992-05-31",
+   "n_train": 190,
+   "n_val": 36,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.40442002595296755
+   }
+  },
+  {
+   "refit_origin": "1992-06-30",
+   "n_train": 191,
+   "n_val": 36,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.43699617930465995
+   }
+  },
+  {
+   "refit_origin": "1992-07-31",
+   "n_train": 192,
+   "n_val": 36,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.4661774826711824
+   }
+  },
+  {
+   "refit_origin": "1992-08-31",
+   "n_train": 193,
+   "n_val": 36,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.4579584786798499
+   }
+  },
+  {
+   "refit_origin": "1992-09-30",
+   "n_train": 194,
+   "n_val": 36,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.4031885619678342
+   }
+  },
+  {
+   "refit_origin": "1992-10-31",
+   "n_train": 195,
+   "n_val": 36,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5155394483877271
+   }
+  },
+  {
+   "refit_origin": "1992-11-30",
+   "n_train": 195,
+   "n_val": 37,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.4060402909311618
+   }
+  },
+  {
+   "refit_origin": "1992-12-31",
+   "n_train": 196,
+   "n_val": 37,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.46217598806388044
+   }
+  },
+  {
+   "refit_origin": "1993-01-31",
+   "n_train": 197,
+   "n_val": 37,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.4002062213818169
+   }
+  },
+  {
+   "refit_origin": "1993-02-28",
+   "n_train": 198,
+   "n_val": 37,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5015320887754916
+   }
+  },
+  {
+   "refit_origin": "1993-03-31",
+   "n_train": 199,
+   "n_val": 37,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.4875161107558112
+   }
+  },
+  {
+   "refit_origin": "1993-04-30",
+   "n_train": 200,
+   "n_val": 37,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5335237919775702
+   }
+  },
+  {
+   "refit_origin": "1993-05-31",
+   "n_train": 200,
+   "n_val": 38,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5172402151416283
+   }
+  },
+  {
+   "refit_origin": "1993-06-30",
+   "n_train": 201,
+   "n_val": 38,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.6555840830928826
+   }
+  },
+  {
+   "refit_origin": "1993-07-31",
+   "n_train": 202,
+   "n_val": 38,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.49218399645692507
+   }
+  },
+  {
+   "refit_origin": "1993-08-31",
+   "n_train": 203,
+   "n_val": 38,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5419213595954299
+   }
+  },
+  {
+   "refit_origin": "1993-09-30",
+   "n_train": 204,
+   "n_val": 38,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5669473250207413
+   }
+  },
+  {
+   "refit_origin": "1993-10-31",
+   "n_train": 205,
+   "n_val": 38,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.654158485305434
+   }
+  },
+  {
+   "refit_origin": "1993-11-30",
+   "n_train": 206,
+   "n_val": 38,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.6434029679153673
+   }
+  },
+  {
+   "refit_origin": "1993-12-31",
+   "n_train": 206,
+   "n_val": 39,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.3,
+    "val_mse": 0.5940481914814836
+   }
+  },
+  {
+   "refit_origin": "1994-01-31",
+   "n_train": 207,
+   "n_val": 39,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5108608250143223
+   }
+  },
+  {
+   "refit_origin": "1994-02-28",
+   "n_train": 208,
+   "n_val": 39,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5540973886128785
+   }
+  },
+  {
+   "refit_origin": "1994-03-31",
+   "n_train": 209,
+   "n_val": 39,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7069859768957911
+   }
+  },
+  {
+   "refit_origin": "1994-04-30",
+   "n_train": 210,
+   "n_val": 39,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6718399402301536
+   }
+  },
+  {
+   "refit_origin": "1994-05-31",
+   "n_train": 211,
+   "n_val": 39,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7562511166414561
+   }
+  },
+  {
+   "refit_origin": "1994-06-30",
+   "n_train": 212,
+   "n_val": 39,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7336998488338801
+   }
+  },
+  {
+   "refit_origin": "1994-07-31",
+   "n_train": 212,
+   "n_val": 40,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7257554890606333
+   }
+  },
+  {
+   "refit_origin": "1994-08-31",
+   "n_train": 213,
+   "n_val": 40,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7340954920250513
+   }
+  },
+  {
+   "refit_origin": "1994-09-30",
+   "n_train": 214,
+   "n_val": 40,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7653634406272197
+   }
+  },
+  {
+   "refit_origin": "1994-10-31",
+   "n_train": 215,
+   "n_val": 40,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.8597170343890478
+   }
+  },
+  {
+   "refit_origin": "1994-11-30",
+   "n_train": 216,
+   "n_val": 40,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7731164275482333
+   }
+  },
+  {
+   "refit_origin": "1994-12-31",
+   "n_train": 217,
+   "n_val": 40,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7969920377066961
+   }
+  },
+  {
+   "refit_origin": "1995-01-31",
+   "n_train": 218,
+   "n_val": 40,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.8267087091152228
+   }
+  },
+  {
+   "refit_origin": "1995-02-28",
+   "n_train": 218,
+   "n_val": 41,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.8100692907419079
+   }
+  },
+  {
+   "refit_origin": "1995-03-31",
+   "n_train": 219,
+   "n_val": 41,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7753153111806846
+   }
+  },
+  {
+   "refit_origin": "1995-04-30",
+   "n_train": 220,
+   "n_val": 41,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7992809471089891
+   }
+  },
+  {
+   "refit_origin": "1995-05-31",
+   "n_train": 221,
+   "n_val": 41,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7280863156109885
+   }
+  },
+  {
+   "refit_origin": "1995-06-30",
+   "n_train": 222,
+   "n_val": 41,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6710964961505222
+   }
+  },
+  {
+   "refit_origin": "1995-07-31",
+   "n_train": 223,
+   "n_val": 41,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6913476118680132
+   }
+  },
+  {
+   "refit_origin": "1995-08-31",
+   "n_train": 223,
+   "n_val": 42,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.7359544800939685
+   }
+  },
+  {
+   "refit_origin": "1995-09-30",
+   "n_train": 224,
+   "n_val": 42,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6374982368687687
+   }
+  },
+  {
+   "refit_origin": "1995-10-31",
+   "n_train": 225,
+   "n_val": 42,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.628018161266996
+   }
+  },
+  {
+   "refit_origin": "1995-11-30",
+   "n_train": 226,
+   "n_val": 42,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6776391337533261
+   }
+  },
+  {
+   "refit_origin": "1995-12-31",
+   "n_train": 227,
+   "n_val": 42,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6882342696917748
+   }
+  },
+  {
+   "refit_origin": "1996-01-31",
+   "n_train": 228,
+   "n_val": 42,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6451674138022905
+   }
+  },
+  {
+   "refit_origin": "1996-02-29",
+   "n_train": 229,
+   "n_val": 42,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6918033847980611
+   }
+  },
+  {
+   "refit_origin": "1996-03-31",
+   "n_train": 229,
+   "n_val": 43,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6750879492574545
+   }
+  },
+  {
+   "refit_origin": "1996-04-30",
+   "n_train": 230,
+   "n_val": 43,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6681888085414167
+   }
+  },
+  {
+   "refit_origin": "1996-05-31",
+   "n_train": 231,
+   "n_val": 43,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6746712177620208
+   }
+  },
+  {
+   "refit_origin": "1996-06-30",
+   "n_train": 232,
+   "n_val": 43,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6024396229577338
+   }
+  },
+  {
+   "refit_origin": "1996-07-31",
+   "n_train": 233,
+   "n_val": 43,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6049491306608119
+   }
+  },
+  {
+   "refit_origin": "1996-08-31",
+   "n_train": 234,
+   "n_val": 43,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5897303761078773
+   }
+  },
+  {
+   "refit_origin": "1996-09-30",
+   "n_train": 234,
+   "n_val": 44,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.6074807797493558
+   }
+  },
+  {
+   "refit_origin": "1996-10-31",
+   "n_train": 235,
+   "n_val": 44,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5977518900913703
+   }
+  },
+  {
+   "refit_origin": "1996-11-30",
+   "n_train": 236,
+   "n_val": 44,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5514770009613614
+   }
+  },
+  {
+   "refit_origin": "1996-12-31",
+   "n_train": 237,
+   "n_val": 44,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5322289827305323
+   }
+  },
+  {
+   "refit_origin": "1997-01-31",
+   "n_train": 238,
+   "n_val": 44,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5224227239824107
+   }
+  },
+  {
+   "refit_origin": "1997-02-28",
+   "n_train": 239,
+   "n_val": 44,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5096276955568142
+   }
+  },
+  {
+   "refit_origin": "1997-03-31",
+   "n_train": 240,
+   "n_val": 44,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.48139613235869416
+   }
+  },
+  {
+   "refit_origin": "1997-04-30",
+   "n_train": 240,
+   "n_val": 45,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.48178976470356677
+   }
+  },
+  {
+   "refit_origin": "1997-05-31",
+   "n_train": 241,
+   "n_val": 45,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.44999059490356763
+   }
+  },
+  {
+   "refit_origin": "1997-06-30",
+   "n_train": 242,
+   "n_val": 45,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4630951943476326
+   }
+  },
+  {
+   "refit_origin": "1997-07-31",
+   "n_train": 243,
+   "n_val": 45,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4501839879153113
+   }
+  },
+  {
+   "refit_origin": "1997-08-31",
+   "n_train": 244,
+   "n_val": 45,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.45815320763906753
+   }
+  },
+  {
+   "refit_origin": "1997-09-30",
+   "n_train": 245,
+   "n_val": 45,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.44810139154634837
+   }
+  },
+  {
+   "refit_origin": "1997-10-31",
+   "n_train": 246,
+   "n_val": 45,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4263729753694291
+   }
+  },
+  {
+   "refit_origin": "1997-11-30",
+   "n_train": 246,
+   "n_val": 46,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4228201621022846
+   }
+  },
+  {
+   "refit_origin": "1997-12-31",
+   "n_train": 247,
+   "n_val": 46,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4343939414984497
+   }
+  },
+  {
+   "refit_origin": "1998-01-31",
+   "n_train": 248,
+   "n_val": 46,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.44627375661575663
+   }
+  },
+  {
+   "refit_origin": "1998-02-28",
+   "n_train": 249,
+   "n_val": 46,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.45243948664279215
+   }
+  },
+  {
+   "refit_origin": "1998-03-31",
+   "n_train": 250,
+   "n_val": 46,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.45799033360889146
+   }
+  },
+  {
+   "refit_origin": "1998-04-30",
+   "n_train": 251,
+   "n_val": 46,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.46075522469453967
+   }
+  },
+  {
+   "refit_origin": "1998-05-31",
+   "n_train": 252,
+   "n_val": 46,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.47027113799590664
+   }
+  },
+  {
+   "refit_origin": "1998-06-30",
+   "n_train": 252,
+   "n_val": 47,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.46334493084277284
+   }
+  },
+  {
+   "refit_origin": "1998-07-31",
+   "n_train": 253,
+   "n_val": 47,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.46516150481211477
+   }
+  },
+  {
+   "refit_origin": "1998-08-31",
+   "n_train": 254,
+   "n_val": 47,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4423641325072978
+   }
+  },
+  {
+   "refit_origin": "1998-09-30",
+   "n_train": 255,
+   "n_val": 47,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.43924002464440726
+   }
+  },
+  {
+   "refit_origin": "1998-10-31",
+   "n_train": 256,
+   "n_val": 47,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3989457806139053
+   }
+  },
+  {
+   "refit_origin": "1998-11-30",
+   "n_train": 257,
+   "n_val": 47,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.33708131047094286
+   }
+  },
+  {
+   "refit_origin": "1998-12-31",
+   "n_train": 257,
+   "n_val": 48,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3344038677701236
+   }
+  },
+  {
+   "refit_origin": "1999-01-31",
+   "n_train": 258,
+   "n_val": 48,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2629259373528992
+   }
+  },
+  {
+   "refit_origin": "1999-02-28",
+   "n_train": 259,
+   "n_val": 48,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.26198340303198997
+   }
+  },
+  {
+   "refit_origin": "1999-03-31",
+   "n_train": 260,
+   "n_val": 48,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.26609072422210817
+   }
+  },
+  {
+   "refit_origin": "1999-04-30",
+   "n_train": 261,
+   "n_val": 48,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.260370858333964
+   }
+  },
+  {
+   "refit_origin": "1999-05-31",
+   "n_train": 262,
+   "n_val": 48,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.26485009443746926
+   }
+  },
+  {
+   "refit_origin": "1999-06-30",
+   "n_train": 263,
+   "n_val": 48,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.26720164769379945
+   }
+  },
+  {
+   "refit_origin": "1999-07-31",
+   "n_train": 263,
+   "n_val": 49,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2736761543060114
+   }
+  },
+  {
+   "refit_origin": "1999-08-31",
+   "n_train": 264,
+   "n_val": 49,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2981447918342743
+   }
+  },
+  {
+   "refit_origin": "1999-09-30",
+   "n_train": 265,
+   "n_val": 49,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.32582428177154144
+   }
+  },
+  {
+   "refit_origin": "1999-10-31",
+   "n_train": 266,
+   "n_val": 49,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3483254562507421
+   }
+  },
+  {
+   "refit_origin": "1999-11-30",
+   "n_train": 267,
+   "n_val": 49,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3315105397938588
+   }
+  },
+  {
+   "refit_origin": "1999-12-31",
+   "n_train": 268,
+   "n_val": 49,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.31415424485398163
+   }
+  },
+  {
+   "refit_origin": "2000-01-31",
+   "n_train": 268,
+   "n_val": 50,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3275498615377674
+   }
+  },
+  {
+   "refit_origin": "2000-02-29",
+   "n_train": 269,
+   "n_val": 50,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3034400434751951
+   }
+  },
+  {
+   "refit_origin": "2000-03-31",
+   "n_train": 270,
+   "n_val": 50,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2734163914560651
+   }
+  },
+  {
+   "refit_origin": "2000-04-30",
+   "n_train": 271,
+   "n_val": 50,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.26415274993494037
+   }
+  },
+  {
+   "refit_origin": "2000-05-31",
+   "n_train": 272,
+   "n_val": 50,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2618775472094965
+   }
+  },
+  {
+   "refit_origin": "2000-06-30",
+   "n_train": 273,
+   "n_val": 50,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2681082648254832
+   }
+  },
+  {
+   "refit_origin": "2000-07-31",
+   "n_train": 274,
+   "n_val": 50,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2562498908191606
+   }
+  },
+  {
+   "refit_origin": "2000-08-31",
+   "n_train": 274,
+   "n_val": 51,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.24200058561669727
+   }
+  },
+  {
+   "refit_origin": "2000-09-30",
+   "n_train": 275,
+   "n_val": 51,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2577336843395741
+   }
+  },
+  {
+   "refit_origin": "2000-10-31",
+   "n_train": 276,
+   "n_val": 51,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2477390862710397
+   }
+  },
+  {
+   "refit_origin": "2000-11-30",
+   "n_train": 277,
+   "n_val": 51,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2659125214030329
+   }
+  },
+  {
+   "refit_origin": "2000-12-31",
+   "n_train": 278,
+   "n_val": 51,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2683339743959595
+   }
+  },
+  {
+   "refit_origin": "2001-01-31",
+   "n_train": 279,
+   "n_val": 51,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2960120199725412
+   }
+  },
+  {
+   "refit_origin": "2001-02-28",
+   "n_train": 280,
+   "n_val": 51,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.318133214538524
+   }
+  },
+  {
+   "refit_origin": "2001-03-31",
+   "n_train": 280,
+   "n_val": 52,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.339245693558794
+   }
+  },
+  {
+   "refit_origin": "2001-04-30",
+   "n_train": 281,
+   "n_val": 52,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3480717036682174
+   }
+  },
+  {
+   "refit_origin": "2001-05-31",
+   "n_train": 282,
+   "n_val": 52,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.35262496418504075
+   }
+  },
+  {
+   "refit_origin": "2001-06-30",
+   "n_train": 283,
+   "n_val": 52,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3502733090278238
+   }
+  },
+  {
+   "refit_origin": "2001-07-31",
+   "n_train": 284,
+   "n_val": 52,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.36816839092011966
+   }
+  },
+  {
+   "refit_origin": "2001-08-31",
+   "n_train": 285,
+   "n_val": 52,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.37864011276275666
+   }
+  },
+  {
+   "refit_origin": "2001-09-30",
+   "n_train": 286,
+   "n_val": 52,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.4061296115718786
+   }
+  },
+  {
+   "refit_origin": "2001-10-31",
+   "n_train": 286,
+   "n_val": 53,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.42487980667746716
+   }
+  },
+  {
+   "refit_origin": "2001-11-30",
+   "n_train": 287,
+   "n_val": 53,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.4513151837763707
+   }
+  },
+  {
+   "refit_origin": "2001-12-31",
+   "n_train": 288,
+   "n_val": 53,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.45800607856501396
+   }
+  },
+  {
+   "refit_origin": "2002-01-31",
+   "n_train": 289,
+   "n_val": 53,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.4460749835036209
+   }
+  },
+  {
+   "refit_origin": "2002-02-28",
+   "n_train": 290,
+   "n_val": 53,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3815221481139242
+   }
+  },
+  {
+   "refit_origin": "2002-03-31",
+   "n_train": 291,
+   "n_val": 53,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.40857887267594967
+   }
+  },
+  {
+   "refit_origin": "2002-04-30",
+   "n_train": 291,
+   "n_val": 54,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.4232726961993259
+   }
+  },
+  {
+   "refit_origin": "2002-05-31",
+   "n_train": 292,
+   "n_val": 54,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.42568535157592896
+   }
+  },
+  {
+   "refit_origin": "2002-06-30",
+   "n_train": 293,
+   "n_val": 54,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.43045011920139004
+   }
+  },
+  {
+   "refit_origin": "2002-07-31",
+   "n_train": 294,
+   "n_val": 54,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.45547076214501947
+   }
+  },
+  {
+   "refit_origin": "2002-08-31",
+   "n_train": 295,
+   "n_val": 54,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.46400642730360564
+   }
+  },
+  {
+   "refit_origin": "2002-09-30",
+   "n_train": 296,
+   "n_val": 54,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.47018476328686987
+   }
+  },
+  {
+   "refit_origin": "2002-10-31",
+   "n_train": 297,
+   "n_val": 54,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.4762062614196619
+   }
+  },
+  {
+   "refit_origin": "2002-11-30",
+   "n_train": 297,
+   "n_val": 55,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.45135734600317295
+   }
+  },
+  {
+   "refit_origin": "2002-12-31",
+   "n_train": 298,
+   "n_val": 55,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.46298701397411013
+   }
+  },
+  {
+   "refit_origin": "2003-01-31",
+   "n_train": 299,
+   "n_val": 55,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.48457928607668255
+   }
+  },
+  {
+   "refit_origin": "2003-02-28",
+   "n_train": 300,
+   "n_val": 55,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.4875970841055743
+   }
+  },
+  {
+   "refit_origin": "2003-03-31",
+   "n_train": 301,
+   "n_val": 55,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5326198747140118
+   }
+  },
+  {
+   "refit_origin": "2003-04-30",
+   "n_train": 302,
+   "n_val": 55,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5162933488495395
+   }
+  },
+  {
+   "refit_origin": "2003-05-31",
+   "n_train": 302,
+   "n_val": 56,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.567178572979462
+   }
+  },
+  {
+   "refit_origin": "2003-06-30",
+   "n_train": 303,
+   "n_val": 56,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5121609888094932
+   }
+  },
+  {
+   "refit_origin": "2003-07-31",
+   "n_train": 304,
+   "n_val": 56,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5262839561934286
+   }
+  },
+  {
+   "refit_origin": "2003-08-31",
+   "n_train": 305,
+   "n_val": 56,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5266012687553804
+   }
+  },
+  {
+   "refit_origin": "2003-09-30",
+   "n_train": 306,
+   "n_val": 56,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5170986690033802
+   }
+  },
+  {
+   "refit_origin": "2003-10-31",
+   "n_train": 307,
+   "n_val": 56,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5732542002545735
+   }
+  },
+  {
+   "refit_origin": "2003-11-30",
+   "n_train": 308,
+   "n_val": 56,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5293191785276958
+   }
+  },
+  {
+   "refit_origin": "2003-12-31",
+   "n_train": 308,
+   "n_val": 57,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.5199676729024287
+   }
+  },
+  {
+   "refit_origin": "2004-01-31",
+   "n_train": 309,
+   "n_val": 57,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.46852033913666474
+   }
+  },
+  {
+   "refit_origin": "2004-02-29",
+   "n_train": 310,
+   "n_val": 57,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4892372159729618
+   }
+  },
+  {
+   "refit_origin": "2004-03-31",
+   "n_train": 311,
+   "n_val": 57,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5035978654065136
+   }
+  },
+  {
+   "refit_origin": "2004-04-30",
+   "n_train": 312,
+   "n_val": 57,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4997965130682173
+   }
+  },
+  {
+   "refit_origin": "2004-05-31",
+   "n_train": 313,
+   "n_val": 57,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.49978605643090496
+   }
+  },
+  {
+   "refit_origin": "2004-06-30",
+   "n_train": 314,
+   "n_val": 57,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5153446482898455
+   }
+  },
+  {
+   "refit_origin": "2004-07-31",
+   "n_train": 314,
+   "n_val": 58,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5243224216009773
+   }
+  },
+  {
+   "refit_origin": "2004-08-31",
+   "n_train": 315,
+   "n_val": 58,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.5047146253118348
+   }
+  },
+  {
+   "refit_origin": "2004-09-30",
+   "n_train": 316,
+   "n_val": 58,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4770026309057451
+   }
+  },
+  {
+   "refit_origin": "2004-10-31",
+   "n_train": 317,
+   "n_val": 58,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4556666987611238
+   }
+  },
+  {
+   "refit_origin": "2004-11-30",
+   "n_train": 318,
+   "n_val": 58,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4098139704148315
+   }
+  },
+  {
+   "refit_origin": "2004-12-31",
+   "n_train": 319,
+   "n_val": 58,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.41519884099771587
+   }
+  },
+  {
+   "refit_origin": "2005-01-31",
+   "n_train": 320,
+   "n_val": 58,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4234994132657635
+   }
+  },
+  {
+   "refit_origin": "2005-02-28",
+   "n_train": 320,
+   "n_val": 59,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4237219635915202
+   }
+  },
+  {
+   "refit_origin": "2005-03-31",
+   "n_train": 321,
+   "n_val": 59,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.39158197098806463
+   }
+  },
+  {
+   "refit_origin": "2005-04-30",
+   "n_train": 322,
+   "n_val": 59,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3629024588567988
+   }
+  },
+  {
+   "refit_origin": "2005-05-31",
+   "n_train": 323,
+   "n_val": 59,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3956073319059299
+   }
+  },
+  {
+   "refit_origin": "2005-06-30",
+   "n_train": 324,
+   "n_val": 59,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3828438761147608
+   }
+  },
+  {
+   "refit_origin": "2005-07-31",
+   "n_train": 325,
+   "n_val": 59,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3623951343064831
+   }
+  },
+  {
+   "refit_origin": "2005-08-31",
+   "n_train": 325,
+   "n_val": 60,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3794415653518935
+   }
+  },
+  {
+   "refit_origin": "2005-09-30",
+   "n_train": 326,
+   "n_val": 60,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.38032385430542215
+   }
+  },
+  {
+   "refit_origin": "2005-10-31",
+   "n_train": 327,
+   "n_val": 60,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3969824094281371
+   }
+  },
+  {
+   "refit_origin": "2005-11-30",
+   "n_train": 328,
+   "n_val": 60,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4026467571201731
+   }
+  },
+  {
+   "refit_origin": "2005-12-31",
+   "n_train": 329,
+   "n_val": 60,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.4083560684975781
+   }
+  },
+  {
+   "refit_origin": "2006-01-31",
+   "n_train": 330,
+   "n_val": 60,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.44173715020344967
+   }
+  },
+  {
+   "refit_origin": "2006-02-28",
+   "n_train": 331,
+   "n_val": 60,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.39445607577608727
+   }
+  },
+  {
+   "refit_origin": "2006-03-31",
+   "n_train": 331,
+   "n_val": 61,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3865477163227837
+   }
+  },
+  {
+   "refit_origin": "2006-04-30",
+   "n_train": 332,
+   "n_val": 61,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.386823453859049
+   }
+  },
+  {
+   "refit_origin": "2006-05-31",
+   "n_train": 333,
+   "n_val": 61,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.40074443077376926
+   }
+  },
+  {
+   "refit_origin": "2006-06-30",
+   "n_train": 334,
+   "n_val": 61,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3865667926007531
+   }
+  },
+  {
+   "refit_origin": "2006-07-31",
+   "n_train": 335,
+   "n_val": 61,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3949394160374241
+   }
+  },
+  {
+   "refit_origin": "2006-08-31",
+   "n_train": 336,
+   "n_val": 61,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3851903378179725
+   }
+  },
+  {
+   "refit_origin": "2006-09-30",
+   "n_train": 336,
+   "n_val": 62,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3779776081739764
+   }
+  },
+  {
+   "refit_origin": "2006-10-31",
+   "n_train": 337,
+   "n_val": 62,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.36051490929888996
+   }
+  },
+  {
+   "refit_origin": "2006-11-30",
+   "n_train": 338,
+   "n_val": 62,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.34128059050568504
+   }
+  },
+  {
+   "refit_origin": "2006-12-31",
+   "n_train": 339,
+   "n_val": 62,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.31085370817303454
+   }
+  },
+  {
+   "refit_origin": "2007-01-31",
+   "n_train": 340,
+   "n_val": 62,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.26743950485696844
+   }
+  },
+  {
+   "refit_origin": "2007-02-28",
+   "n_train": 341,
+   "n_val": 62,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2691959261243054
+   }
+  },
+  {
+   "refit_origin": "2007-03-31",
+   "n_train": 342,
+   "n_val": 62,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.28608240834897614
+   }
+  },
+  {
+   "refit_origin": "2007-04-30",
+   "n_train": 342,
+   "n_val": 63,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2690326593305361
+   }
+  },
+  {
+   "refit_origin": "2007-05-31",
+   "n_train": 343,
+   "n_val": 63,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2530051168014636
+   }
+  },
+  {
+   "refit_origin": "2007-06-30",
+   "n_train": 344,
+   "n_val": 63,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.26381091210773344
+   }
+  },
+  {
+   "refit_origin": "2007-07-31",
+   "n_train": 345,
+   "n_val": 63,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.28167951283540354
+   }
+  },
+  {
+   "refit_origin": "2007-08-31",
+   "n_train": 346,
+   "n_val": 63,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2596667537258486
+   }
+  },
+  {
+   "refit_origin": "2007-09-30",
+   "n_train": 347,
+   "n_val": 63,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2583707229400054
+   }
+  },
+  {
+   "refit_origin": "2007-10-31",
+   "n_train": 348,
+   "n_val": 63,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.26585860781057624
+   }
+  },
+  {
+   "refit_origin": "2007-11-30",
+   "n_train": 348,
+   "n_val": 64,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2434422953743129
+   }
+  },
+  {
+   "refit_origin": "2007-12-31",
+   "n_train": 349,
+   "n_val": 64,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2577592792028127
+   }
+  },
+  {
+   "refit_origin": "2008-01-31",
+   "n_train": 350,
+   "n_val": 64,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.27243660285254545
+   }
+  },
+  {
+   "refit_origin": "2008-02-29",
+   "n_train": 351,
+   "n_val": 64,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.28611179387067665
+   }
+  },
+  {
+   "refit_origin": "2008-03-31",
+   "n_train": 352,
+   "n_val": 64,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.31257869847865427
+   }
+  },
+  {
+   "refit_origin": "2008-04-30",
+   "n_train": 353,
+   "n_val": 64,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3232503884181032
+   }
+  },
+  {
+   "refit_origin": "2008-05-31",
+   "n_train": 354,
+   "n_val": 64,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3304497912150576
+   }
+  },
+  {
+   "refit_origin": "2008-06-30",
+   "n_train": 354,
+   "n_val": 65,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3363774354508751
+   }
+  },
+  {
+   "refit_origin": "2008-07-31",
+   "n_train": 355,
+   "n_val": 65,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.33155653214546155
+   }
+  },
+  {
+   "refit_origin": "2008-08-31",
+   "n_train": 356,
+   "n_val": 65,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3128668909497041
+   }
+  },
+  {
+   "refit_origin": "2008-09-30",
+   "n_train": 357,
+   "n_val": 65,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2934181604713504
+   }
+  },
+  {
+   "refit_origin": "2008-10-31",
+   "n_train": 358,
+   "n_val": 65,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.27757412356035055
+   }
+  },
+  {
+   "refit_origin": "2008-11-30",
+   "n_train": 359,
+   "n_val": 65,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.26458742440172706
+   }
+  },
+  {
+   "refit_origin": "2008-12-31",
+   "n_train": 359,
+   "n_val": 66,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.286891903661911
+   }
+  },
+  {
+   "refit_origin": "2009-01-31",
+   "n_train": 360,
+   "n_val": 66,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.27919098393201863
+   }
+  },
+  {
+   "refit_origin": "2009-02-28",
+   "n_train": 361,
+   "n_val": 66,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.29921046993673867
+   }
+  },
+  {
+   "refit_origin": "2009-03-31",
+   "n_train": 362,
+   "n_val": 66,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3030896320750251
+   }
+  },
+  {
+   "refit_origin": "2009-04-30",
+   "n_train": 363,
+   "n_val": 66,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.30179949758411756
+   }
+  },
+  {
+   "refit_origin": "2009-05-31",
+   "n_train": 364,
+   "n_val": 66,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.317581112087916
+   }
+  },
+  {
+   "refit_origin": "2009-06-30",
+   "n_train": 365,
+   "n_val": 66,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.32548517056197895
+   }
+  },
+  {
+   "refit_origin": "2009-07-31",
+   "n_train": 365,
+   "n_val": 67,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3385943390981216
+   }
+  },
+  {
+   "refit_origin": "2009-08-31",
+   "n_train": 366,
+   "n_val": 67,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3322418192899175
+   }
+  },
+  {
+   "refit_origin": "2009-09-30",
+   "n_train": 367,
+   "n_val": 67,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.33875996531592834
+   }
+  },
+  {
+   "refit_origin": "2009-10-31",
+   "n_train": 368,
+   "n_val": 67,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3396870443160361
+   }
+  },
+  {
+   "refit_origin": "2009-11-30",
+   "n_train": 369,
+   "n_val": 67,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.32914033213221333
+   }
+  },
+  {
+   "refit_origin": "2009-12-31",
+   "n_train": 370,
+   "n_val": 67,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3275338613334988
+   }
+  },
+  {
+   "refit_origin": "2010-01-31",
+   "n_train": 370,
+   "n_val": 68,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3333240516518284
+   }
+  },
+  {
+   "refit_origin": "2010-02-28",
+   "n_train": 371,
+   "n_val": 68,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3192512886832015
+   }
+  },
+  {
+   "refit_origin": "2010-03-31",
+   "n_train": 372,
+   "n_val": 68,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.32972792533788986
+   }
+  },
+  {
+   "refit_origin": "2010-04-30",
+   "n_train": 373,
+   "n_val": 68,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.319527973773944
+   }
+  },
+  {
+   "refit_origin": "2010-05-31",
+   "n_train": 374,
+   "n_val": 68,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3170460438306138
+   }
+  },
+  {
+   "refit_origin": "2010-06-30",
+   "n_train": 375,
+   "n_val": 68,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.33605032567305515
+   }
+  },
+  {
+   "refit_origin": "2010-07-31",
+   "n_train": 376,
+   "n_val": 68,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.34453685519549515
+   }
+  },
+  {
+   "refit_origin": "2010-08-31",
+   "n_train": 376,
+   "n_val": 69,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3516306578684288
+   }
+  },
+  {
+   "refit_origin": "2010-09-30",
+   "n_train": 377,
+   "n_val": 69,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3545629413047401
+   }
+  },
+  {
+   "refit_origin": "2010-10-31",
+   "n_train": 378,
+   "n_val": 69,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3702485467187682
+   }
+  },
+  {
+   "refit_origin": "2010-11-30",
+   "n_train": 379,
+   "n_val": 69,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3586616532044044
+   }
+  },
+  {
+   "refit_origin": "2010-12-31",
+   "n_train": 380,
+   "n_val": 69,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3409538711953552
+   }
+  },
+  {
+   "refit_origin": "2011-01-31",
+   "n_train": 381,
+   "n_val": 69,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.35511362497028487
+   }
+  },
+  {
+   "refit_origin": "2011-02-28",
+   "n_train": 382,
+   "n_val": 69,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3449815487920136
+   }
+  },
+  {
+   "refit_origin": "2011-03-31",
+   "n_train": 382,
+   "n_val": 70,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.34579532848575156
+   }
+  },
+  {
+   "refit_origin": "2011-04-30",
+   "n_train": 383,
+   "n_val": 70,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3370548346722162
+   }
+  },
+  {
+   "refit_origin": "2011-05-31",
+   "n_train": 384,
+   "n_val": 70,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.34197963623235766
+   }
+  },
+  {
+   "refit_origin": "2011-06-30",
+   "n_train": 385,
+   "n_val": 70,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.33171987660183744
+   }
+  },
+  {
+   "refit_origin": "2011-07-31",
+   "n_train": 386,
+   "n_val": 70,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3324291844410752
+   }
+  },
+  {
+   "refit_origin": "2011-08-31",
+   "n_train": 387,
+   "n_val": 70,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.30513388389396845
+   }
+  },
+  {
+   "refit_origin": "2011-09-30",
+   "n_train": 388,
+   "n_val": 70,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3004359213689745
+   }
+  },
+  {
+   "refit_origin": "2011-10-31",
+   "n_train": 388,
+   "n_val": 71,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3010295079781865
+   }
+  },
+  {
+   "refit_origin": "2011-11-30",
+   "n_train": 389,
+   "n_val": 71,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2985285587684504
+   }
+  },
+  {
+   "refit_origin": "2011-12-31",
+   "n_train": 390,
+   "n_val": 71,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3019121963308721
+   }
+  },
+  {
+   "refit_origin": "2012-01-31",
+   "n_train": 391,
+   "n_val": 71,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2974423440277315
+   }
+  },
+  {
+   "refit_origin": "2012-02-29",
+   "n_train": 392,
+   "n_val": 71,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.29076908406399554
+   }
+  },
+  {
+   "refit_origin": "2012-03-31",
+   "n_train": 393,
+   "n_val": 71,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2950038285743862
+   }
+  },
+  {
+   "refit_origin": "2012-04-30",
+   "n_train": 393,
+   "n_val": 72,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2853879756699406
+   }
+  },
+  {
+   "refit_origin": "2012-05-31",
+   "n_train": 394,
+   "n_val": 72,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2865188924516333
+   }
+  },
+  {
+   "refit_origin": "2012-06-30",
+   "n_train": 395,
+   "n_val": 72,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.26507144803202465
+   }
+  },
+  {
+   "refit_origin": "2012-07-31",
+   "n_train": 396,
+   "n_val": 72,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2509400330810063
+   }
+  },
+  {
+   "refit_origin": "2012-08-31",
+   "n_train": 397,
+   "n_val": 72,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.24291238545530489
+   }
+  },
+  {
+   "refit_origin": "2012-09-30",
+   "n_train": 398,
+   "n_val": 72,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.22361507195669827
+   }
+  },
+  {
+   "refit_origin": "2012-10-31",
+   "n_train": 399,
+   "n_val": 72,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.25280119148597086
+   }
+  },
+  {
+   "refit_origin": "2012-11-30",
+   "n_train": 399,
+   "n_val": 73,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2551562900337255
+   }
+  },
+  {
+   "refit_origin": "2012-12-31",
+   "n_train": 400,
+   "n_val": 73,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.24346135778663924
+   }
+  },
+  {
+   "refit_origin": "2013-01-31",
+   "n_train": 401,
+   "n_val": 73,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.26107130682171564
+   }
+  },
+  {
+   "refit_origin": "2013-02-28",
+   "n_train": 402,
+   "n_val": 73,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.24952626019733637
+   }
+  },
+  {
+   "refit_origin": "2013-03-31",
+   "n_train": 403,
+   "n_val": 73,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.23791728293897746
+   }
+  },
+  {
+   "refit_origin": "2013-04-30",
+   "n_train": 404,
+   "n_val": 73,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2569212153762348
+   }
+  },
+  {
+   "refit_origin": "2013-05-31",
+   "n_train": 404,
+   "n_val": 74,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2553714381865471
+   }
+  },
+  {
+   "refit_origin": "2013-06-30",
+   "n_train": 405,
+   "n_val": 74,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.2721903427912207
+   }
+  },
+  {
+   "refit_origin": "2013-07-31",
+   "n_train": 406,
+   "n_val": 74,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.30267680287131504
+   }
+  },
+  {
+   "refit_origin": "2013-08-31",
+   "n_train": 407,
+   "n_val": 74,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.328658680136104
+   }
+  },
+  {
+   "refit_origin": "2013-09-30",
+   "n_train": 408,
+   "n_val": 74,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.32937048414680037
+   }
+  },
+  {
+   "refit_origin": "2013-10-31",
+   "n_train": 409,
+   "n_val": 74,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.31856024991177595
+   }
+  },
+  {
+   "refit_origin": "2013-11-30",
+   "n_train": 410,
+   "n_val": 74,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.3770759058668705
+   }
+  },
+  {
+   "refit_origin": "2013-12-31",
+   "n_train": 410,
+   "n_val": 75,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.1,
+    "val_mse": 0.35805074807906495
+   }
+  },
+  {
+   "refit_origin": "2014-01-31",
+   "n_train": 411,
+   "n_val": 75,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3310648469002223
+   }
+  },
+  {
+   "refit_origin": "2014-02-28",
+   "n_train": 412,
+   "n_val": 75,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3428270497176242
+   }
+  },
+  {
+   "refit_origin": "2014-03-31",
+   "n_train": 413,
+   "n_val": 75,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3473156983105953
+   }
+  },
+  {
+   "refit_origin": "2014-04-30",
+   "n_train": 414,
+   "n_val": 75,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3546669253697562
+   }
+  },
+  {
+   "refit_origin": "2014-05-31",
+   "n_train": 415,
+   "n_val": 75,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3323485940216864
+   }
+  },
+  {
+   "refit_origin": "2014-06-30",
+   "n_train": 416,
+   "n_val": 75,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.32750267139035166
+   }
+  },
+  {
+   "refit_origin": "2014-07-31",
+   "n_train": 416,
+   "n_val": 76,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.30219874776395
+   }
+  },
+  {
+   "refit_origin": "2014-08-31",
+   "n_train": 417,
+   "n_val": 76,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.30983725314749627
+   }
+  },
+  {
+   "refit_origin": "2014-09-30",
+   "n_train": 418,
+   "n_val": 76,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3148700799142517
+   }
+  },
+  {
+   "refit_origin": "2014-10-31",
+   "n_train": 419,
+   "n_val": 76,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.31558872467592414
+   }
+  },
+  {
+   "refit_origin": "2014-11-30",
+   "n_train": 420,
+   "n_val": 76,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.3053843020524756
+   }
+  },
+  {
+   "refit_origin": "2014-12-31",
+   "n_train": 421,
+   "n_val": 76,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2833144285637108
+   }
+  },
+  {
+   "refit_origin": "2015-01-31",
+   "n_train": 422,
+   "n_val": 76,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2967238567240879
+   }
+  },
+  {
+   "refit_origin": "2015-02-28",
+   "n_train": 422,
+   "n_val": 77,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2840276676776434
+   }
+  },
+  {
+   "refit_origin": "2015-03-31",
+   "n_train": 423,
+   "n_val": 77,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2654677870011301
+   }
+  },
+  {
+   "refit_origin": "2015-04-30",
+   "n_train": 424,
+   "n_val": 77,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2682737437196524
+   }
+  },
+  {
+   "refit_origin": "2015-05-31",
+   "n_train": 425,
+   "n_val": 77,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.25168623832298914
+   }
+  },
+  {
+   "refit_origin": "2015-06-30",
+   "n_train": 426,
+   "n_val": 77,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2318814317915557
+   }
+  },
+  {
+   "refit_origin": "2015-07-31",
+   "n_train": 427,
+   "n_val": 77,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.23174423001710595
+   }
+  },
+  {
+   "refit_origin": "2015-08-31",
+   "n_train": 427,
+   "n_val": 78,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2478006935919619
+   }
+  },
+  {
+   "refit_origin": "2015-09-30",
+   "n_train": 428,
+   "n_val": 78,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.24768074269473048
+   }
+  },
+  {
+   "refit_origin": "2015-10-31",
+   "n_train": 429,
+   "n_val": 78,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.23775663448661463
+   }
+  },
+  {
+   "refit_origin": "2015-11-30",
+   "n_train": 430,
+   "n_val": 78,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.21731883035036187
+   }
+  },
+  {
+   "refit_origin": "2015-12-31",
+   "n_train": 431,
+   "n_val": 78,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2155120500519769
+   }
+  },
+  {
+   "refit_origin": "2016-01-31",
+   "n_train": 432,
+   "n_val": 78,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2374696365659774
+   }
+  },
+  {
+   "refit_origin": "2016-02-29",
+   "n_train": 433,
+   "n_val": 78,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2373489660039647
+   }
+  },
+  {
+   "refit_origin": "2016-03-31",
+   "n_train": 433,
+   "n_val": 79,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.22137553237670432
+   }
+  },
+  {
+   "refit_origin": "2016-04-30",
+   "n_train": 434,
+   "n_val": 79,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.221977244244314
+   }
+  },
+  {
+   "refit_origin": "2016-05-31",
+   "n_train": 435,
+   "n_val": 79,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.22734167914975428
+   }
+  },
+  {
+   "refit_origin": "2016-06-30",
+   "n_train": 436,
+   "n_val": 79,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.22897144295733682
+   }
+  },
+  {
+   "refit_origin": "2016-07-31",
+   "n_train": 437,
+   "n_val": 79,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.24390971195168457
+   }
+  },
+  {
+   "refit_origin": "2016-08-31",
+   "n_train": 438,
+   "n_val": 79,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.18818850885896296
+   }
+  },
+  {
+   "refit_origin": "2016-09-30",
+   "n_train": 438,
+   "n_val": 80,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.20076020953889576
+   }
+  },
+  {
+   "refit_origin": "2016-10-31",
+   "n_train": 439,
+   "n_val": 80,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.19320136284268846
+   }
+  },
+  {
+   "refit_origin": "2016-11-30",
+   "n_train": 440,
+   "n_val": 80,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.22054466577064313
+   }
+  },
+  {
+   "refit_origin": "2016-12-31",
+   "n_train": 441,
+   "n_val": 80,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.21338928374359215
+   }
+  },
+  {
+   "refit_origin": "2017-01-31",
+   "n_train": 442,
+   "n_val": 80,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.21277536728822982
+   }
+  },
+  {
+   "refit_origin": "2017-02-28",
+   "n_train": 443,
+   "n_val": 80,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.19897397368274292
+   }
+  },
+  {
+   "refit_origin": "2017-03-31",
+   "n_train": 444,
+   "n_val": 80,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.20452530236027644
+   }
+  },
+  {
+   "refit_origin": "2017-04-30",
+   "n_train": 444,
+   "n_val": 81,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2203009721625942
+   }
+  },
+  {
+   "refit_origin": "2017-05-31",
+   "n_train": 445,
+   "n_val": 81,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.21003631729138603
+   }
+  },
+  {
+   "refit_origin": "2017-06-30",
+   "n_train": 446,
+   "n_val": 81,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.19594652041404786
+   }
+  },
+  {
+   "refit_origin": "2017-07-31",
+   "n_train": 447,
+   "n_val": 81,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.1910036609742772
+   }
+  },
+  {
+   "refit_origin": "2017-08-31",
+   "n_train": 448,
+   "n_val": 81,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.20083332653232458
+   }
+  },
+  {
+   "refit_origin": "2017-09-30",
+   "n_train": 449,
+   "n_val": 81,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.19707179034201766
+   }
+  },
+  {
+   "refit_origin": "2017-10-31",
+   "n_train": 450,
+   "n_val": 81,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.2049724386876446
+   }
+  },
+  {
+   "refit_origin": "2017-11-30",
+   "n_train": 450,
+   "n_val": 82,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.21146314253198784
+   }
+  },
+  {
+   "refit_origin": "2017-12-31",
+   "n_train": 451,
+   "n_val": 82,
+   "chosen": {
+    "lr": 0.01,
+    "penalty": 0.01,
+    "dropout": 0.5,
+    "val_mse": 0.22065395269469912
+   }
+  }
+ ]
+}

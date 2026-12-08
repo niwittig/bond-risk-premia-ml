@@ -15,6 +15,9 @@ G  Interpretability: permutation importance by macro group (group-ensemble NN an
 H  Diagnostic: the same models trained with an overlapping-target look-ahead
    (targets not yet realised at the origin), to measure how much such a leak would
    raise R2_oos. Never used for any reported result other than that table.
+I  BBT training settings: the main networks (NN 1 layer on yields, group ensemble on
+   macro) trained with SGD + Nesterov momentum, batch normalisation, up to 1000 epochs,
+   monthly re-estimation and hyperparameters re-tuned every 5 years.
 
 Usage::
 
@@ -173,14 +176,23 @@ def stage_h(cfg: dict, force: bool) -> None:
         cached_forecasts(cfg, "us", m, "macro", dm, first, tag="_lookahead", lookahead=True, force=force)
 
 
-STAGES = {"A": stage_a, "B": stage_b, "C": stage_c, "D": stage_d, "E": stage_e, "F": stage_f, "G": stage_g, "H": stage_h}
+def stage_i(cfg: dict, force: bool) -> None:
+    """Main networks re-estimated with BBT's own training settings (see module docstring)."""
+    ds = load_dataset("us_rep", cfg["paths"]["processed"])
+    mats = cfg["samples"]["maturities"]
+    first = cfg["samples"]["us_replication"]["oos_first_origin"]
+    cached_forecasts(cfg, "us", "nn_group_ens_bbt", "macro", make_design(ds, "macro", mats), first, force=force)
+    cached_forecasts(cfg, "us", "nn_1l_bbt", "yields", make_design(ds, "yields", mats), first, force=force)
+
+
+STAGES = {"A": stage_a, "B": stage_b, "C": stage_c, "D": stage_d, "E": stage_e, "F": stage_f, "G": stage_g, "H": stage_h, "I": stage_i}
 
 
 def main(argv: list[str] | None = None) -> None:
     """Command-line entry point."""
     setup_logging()
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stages", nargs="*", default=list("ABCDEFH"))
+    ap.add_argument("--stages", nargs="*", default=list("ABCDEFHI"))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--fast", action="store_true", help="fast_mode (overrides config)")
     args = ap.parse_args(argv)
