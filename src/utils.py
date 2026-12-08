@@ -100,5 +100,7 @@ def timed(stage: str) -> Iterator[None]:
         out = RESULTS_DIR / "runtime_log.json"
         out.parent.mkdir(parents=True, exist_ok=True)
         prev = json.loads(out.read_text()) if out.exists() else {}
-        prev[stage] = round(_TIMINGS[stage], 1)
+        # keep the estimation time of a stage when a later run only reused cached forecasts
+        if not (stage.startswith("forecast") and _TIMINGS[stage] < 60 and stage in prev):
+            prev[stage] = round(_TIMINGS[stage], 1)
         out.write_text(json.dumps(prev, indent=2))
