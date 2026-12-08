@@ -154,7 +154,8 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
     design:
         Training data (predictors/targets). For a cross-market transfer pass the other
         market as ``test_design``: models are trained on ``design`` and applied to the
-        predictors of ``test_design`` (whose realised returns are used for evaluation).
+        predictors of ``test_design`` (whose realised returns are used for evaluation). The
+        benchmark forecast is then the test market's own historical mean.
     refit_every, window:
         Override the config values (robustness checks).
     keep_models:
@@ -185,6 +186,7 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
     if last_origin:
         origins = origins[origins <= pd.Timestamp(last_origin) + pd.offsets.MonthEnd(0)]
     Xtr_all, Ytr_all = design.X.values, design.Y.values
+    Yte_all, y_ok_te = test.Y.values, test.Y.notna().all(axis=1).values
     rows_out, fitted, chosen_log = [], [], []
     model, mu_x, sd_x, refit_at = None, None, None, None
     cv_idx = None
@@ -214,7 +216,13 @@ def run_forecasts(model_name: str, design: Design, cfg: dict, first_origin: str,
         x_T = ((test.X.loc[[T]].values - mu_x) / sd_x)
         fc = model.predict(x_T)[0]
         mem = model.predict_members(x_T)
-        bench = Ytr_all[rows].mean(axis=0)
+        if test is design:
+            bench = Ytr_all[rows].mean(axis=0)
+        else:
+            # Cross-market transfer: the benchmark is the TARGET market's own historical mean,
+            # computed from its targets realised by the origin (same timing rule as training).
+            rows_te = training_rows(test.X.index, y_ok_te, T, 1 if lookahead else h, window, v["rolling_years"])
+            bench = Yte_all[rows_te].mean(axis=0)
         real = test.Y.loc[T].values
         if keep_models:
             fitted[-1]["origins"].append(T)

@@ -71,3 +71,22 @@ def test_engine_forecasts_ignore_future(tmp_path):
     d2 = make_design(ds2, "yields", list(range(2, 11)))
     f2, _ = run_forecasts("ridge", d2, cfg, "1995-01", last_origin="1996-01", refit_every=1)
     np.testing.assert_allclose(f1["forecast"].values, f2["forecast"].values, atol=1e-12)
+
+
+def test_cross_market_benchmark_is_target_market_mean():
+    """In a cross-market transfer the benchmark is the target market's own historical mean."""
+    from src.forecast import run_forecasts
+    from src.utils import load_config
+
+    cfg = load_config(fast_mode=True)
+    y, mac = simulate_yields(seed=7)
+    y2, mac2 = simulate_yields(seed=8)
+    src_ds = make_dataset("s", y, "1971-08", "2005-12", mac, {c: int(c[1]) for c in mac.columns})
+    tgt_ds = make_dataset("t", y2, "1971-08", "2005-12", mac2, {c: int(c[1]) for c in mac2.columns})
+    src = make_design(src_ds, "yields", list(range(2, 11)))
+    tgt = make_design(tgt_ds, "yields", list(range(2, 11)))
+    fc, _ = run_forecasts("hist_mean", src, cfg, "1995-01", last_origin="1996-01", test_design=tgt)
+    own, _ = run_forecasts("hist_mean", tgt, cfg, "1995-01", last_origin="1996-01")
+    np.testing.assert_allclose(fc["benchmark_forecast"].values, own["benchmark_forecast"].values, atol=1e-12)
+    mean_src, _ = run_forecasts("hist_mean", src, cfg, "1995-01", last_origin="1996-01")
+    assert not np.allclose(own["benchmark_forecast"].values, mean_src["benchmark_forecast"].values)

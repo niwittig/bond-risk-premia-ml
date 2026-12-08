@@ -1,12 +1,12 @@
 **Cross-market transfer: models estimated on one market's forward rates and excess returns, applied to the other market's forward rates. R2_oos (%) vs the target market's own historical mean.**
 
-|                                                      | 2y      | 3y     | 4y      | 5y       | 7y      | 10y      | EW      |
-|:-----------------------------------------------------|:--------|:-------|:--------|:---------|:--------|:---------|:--------|
-| Trained on US -> forecast Germany: Cochrane-Piazzesi | -45.4** | -53.8  | -58.2   | -63.1    | -71.8   | -76.2    | -70.5   |
-| Trained on US -> forecast Germany: PCR (3 PCs)       | -29.8** | -27.7* | -27.4   | -27.0    | -29.5   | -26.3*   | -29.8   |
-| Trained on US -> forecast Germany: Elastic net       | 4.5**   | 3.6**  | 1.2**   | -3.9     | -8.4    | -13.9    | -3.8    |
-| Trained on US -> forecast Germany: NN 1 layer (3)    | -11.0   | -17.1  | -12.1   | -14.1    | -13.5   | -14.8    | -14.3   |
-| Trained on Germany -> forecast US: Cochrane-Piazzesi | -125.7  | -134.0 | -138.2* | -140.4** | -147.3* | -139.6** | -147.2* |
-| Trained on Germany -> forecast US: PCR (3 PCs)       | -19.3*  | -19.9* | -20.9*  | -19.7*   | -17.8*  | -12.6**  | -18.4*  |
-| Trained on Germany -> forecast US: Elastic net       | 6.4**   | 3.7**  | 1.7**   | 1.6**    | -1.5*   | -3.7     | 0.7*    |
-| Trained on Germany -> forecast US: NN 1 layer (3)    | 1.8*    | 5.8**  | 0.9*    | 0.4*     | 3.3**   | -0.4*    | 2.0*    |
+|                                                      | 2y       | 3y      | 4y      | 5y      | 7y      | 10y     | EW      |
+|:-----------------------------------------------------|:---------|:--------|:--------|:--------|:--------|:--------|:--------|
+| Trained on US -> forecast Germany: Cochrane-Piazzesi | -35.7*** | -45.1** | -51.8** | -59.2** | -69.6*  | -76.7   | -66.6*  |
+| Trained on US -> forecast Germany: PCR (3 PCs)       | -21.2*** | -20.5** | -22.3** | -24.0** | -27.8** | -26.7** | -26.8** |
+| Trained on US -> forecast Germany: Elastic net       | 10.9**   | 9.0**   | 5.2**   | -1.4**  | -6.9*   | -14.2*  | -1.5**  |
+| Trained on US -> forecast Germany: NN 1 layer (3)    | -3.7*    | -10.4   | -7.5    | -11.3   | -12.1   | -15.1   | -11.7   |
+| Trained on Germany -> forecast US: Cochrane-Piazzesi | -115.5   | -122.0  | -125.8  | -127.4  | -134.4  | -124.0  | -133.2  |
+| Trained on Germany -> forecast US: PCR (3 PCs)       | -13.9*   | -13.8   | -14.6   | -13.2   | -11.6   | -5.2*   | -11.7   |
+| Trained on Germany -> forecast US: Elastic net       | 10.7**   | 8.6**   | 6.8**   | 6.9**   | 3.8**   | 3.1*    | 6.3**   |
+| Trained on Germany -> forecast US: NN 1 layer (3)    | 6.2**    | 10.6**  | 6.0**   | 5.8**   | 8.3**   | 6.1**   | 7.5**   |
