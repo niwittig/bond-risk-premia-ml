@@ -19,7 +19,7 @@ bash run_all.sh
 
 What this does: the raw data snapshot (`data/raw/`, hashed in `MANIFEST.csv`) and every
 model's out-of-sample forecasts (`results/forecasts/`) are committed. The run rebuilds the
-panels from the raw files, runs the 35 tests, finds every forecast already saved, and
+panels from the raw files, runs the 36 tests, finds every forecast already saved, and
 recomputes all statistics, tables and figures from them into `results/` (identical to the
 committed ones). Nothing is downloaded and no model is re-estimated. Tested 2026-12-08 from a
 fresh clone on Python 3.12 with pandas 2.2, scikit-learn 1.6 and torch 2.6: about 1 minute

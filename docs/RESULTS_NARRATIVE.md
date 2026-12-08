@@ -38,8 +38,11 @@ Clark–West.
    (realisations 1990–2026) all yields-only models are negative (best NN 3 layers −12.9%
    EW). Predictability appears only in recent regimes: in 2014–2021 the NN 1 layer
    reaches +20.4% EW and the elastic net +16.5%, and from 2022 CP and PCR(3) reach about
-   +26% EW. A forward-rate NN trained on German data predicts US returns slightly better
-   than the US historical mean (+2.0% EW, p < 0.10), but not the other way round
+   +26% EW. Forward-rate models trained on German data predict US returns better than the
+   US historical mean (NN 1 layer +7.5% EW, elastic net +6.3% EW, both p < 0.05), but
+   US-trained models do not beat the German historical mean (best: elastic net −1.5% EW).
+   The transfer benchmark is the target market's own historical mean; versions before
+   2026-12-08 used the training market's mean by mistake (fixed in `src/forecast.py`)
    [`tables/DE_r2oos_yields`, `robustness/DE_subperiods`, `tables/DE_cross_market`].
 
 ### 7.2 Five limitations
