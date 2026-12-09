@@ -42,7 +42,9 @@ validation set, with a 12-month gap (embargo) between train and validation.
 **Q: How do you know there is no leakage?** `tests/test_no_leakage.py` checks that every
 training target is realised by the forecast date, that the embargo separates the blocks,
 and that changing returns realised after T leaves the forecast at T unchanged.
-**Q: Scalers/PCA?** Fitted only on the training window at each re-estimation.
+**Q: Scalers/PCA?** Predictors are standardised with the mean and standard deviation of the
+whole usable window at each re-estimation (train + validation, never later data); PCA and
+the other estimators are then fitted on that window. Nothing from the test period enters.
 
 ## Models
 
@@ -157,7 +159,7 @@ Europe); permutation importance by macro group supports explainability.
 
 1. **How do you avoid look-ahead bias with overlapping returns?** Train only on returns
    realised by the forecast date (rows ≤ T−12), embargo between train and validation,
-   training-window-only scaling; unit tests.
+   scaling on the usable window only (no test-period data); unit tests.
 2. **Why should ML beat Cochrane–Piazzesi?** Nonlinearities and macro information the
    forward curve does not span; we test it out of sample with CW and DM.
 3. **Do you replicate the paper's numbers?** Table R3 puts ours next to theirs and explains

@@ -7,8 +7,8 @@
 * ``PLS``        partial least squares, number of components tuned on validation.
 * ``Penalized``  ridge / lasso / elastic net, penalty tuned on validation per maturity.
 
-All estimators are fitted on the training window only (the engine standardises X
-with training-window moments). Targets are standardised per maturity so that the
+All estimators use only the usable window at each origin (the engine standardises X
+with the moments of that whole window, train + validation, never later data). Targets are standardised per maturity so that the
 penalty grids are scale free.
 """
 from __future__ import annotations
