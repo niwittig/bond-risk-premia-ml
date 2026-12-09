@@ -155,3 +155,6 @@ Sources of difference between our numbers and BBT's Tables 1–2 (Table R3):
   balanced panel contains it too), but it makes permutation importance of the group-ensemble
   NN uninformative; the importance figure therefore uses the random forest (permutation and
   SHAP). Winsorising the macro panel is a natural extension we did not run.
+  The same outlier drives the group-ensemble NN's 10-year loss: its forecasts at the
+  2008-02 and 2008-03 origins account for 99.7% of its excess squared error over the
+  historical mean (computed from `results/forecasts/us_nn_group_ens_macro.parquet`).
