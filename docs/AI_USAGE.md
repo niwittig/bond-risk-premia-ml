@@ -21,10 +21,9 @@ The course allows generative AI and requires this disclosure.
 | Documentation | Drafted README, `DECISIONS.md`, this file and the auto-generated `RESULTS_SUMMARY.md`. |
 | Data | Wrote download scripts that fetch every file from its official source and hash it in `data/raw/MANIFEST.csv`. The AI did not create, edit or simulate any data used for reported results. |
 
-**Manuscript and slides.** ChatGPT drafted the first version of the manuscript. Claude
-then checked every reported number against the files in `results/`, revised the text and
-figures against the course guidelines and rubric, and corrected the inconsistencies it
-found between the repository, the manuscript, the slides and the presentation script. All
+**Manuscript and slides.** ChatGPT helped in structuring and drafting the manuscript. Claude
+then checked every reported number against the files in `results/`and corrected the inconsistencies it
+found between the repository, the manuscript and the slides. All
 empirical values come from this repository or from the paper, not from the AI tools.
 
 **What the AI did not do.** It did not create, edit or simulate any data used for reported
@@ -44,5 +43,5 @@ and is responsible for the submitted work and every number in it.
 | Date | Session | Work |
 |---|---|---|
 | 2026-12-08 | Claude Code (cloud) | Repository, models, engine, evaluation, tests, synthetic end-to-end check, documentation. |
-| December 2026 | ChatGPT | Reviewed the paper, course requirements and results; drafted the first manuscript. |
-| 2026-12-08 to 2026-12-09 | Claude | Checked manuscript, slides and script against the repository; revised text and figures; consistency fixes in the repository docs. |
+| December 2026 | ChatGPT | structuring and drafting the manuscript. |
+| 2026-12-08 to 2026-12-09 | Claude | Checked manuscript and slides against the repository; revised text and figures; consistency fixes in the repository docs. |
