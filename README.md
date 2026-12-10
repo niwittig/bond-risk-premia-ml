@@ -44,8 +44,7 @@ Diebold–Mariano comparisons; certainty-equivalent return gains (γ = 5); a tim
 Sharpe ratio, maximum drawdown, turnover and returns net of transaction costs.
 
 Results: [`results/RESULTS_SUMMARY.md`](results/RESULTS_SUMMARY.md). Design choices:
-[`docs/DECISIONS.md`](docs/DECISIONS.md). Q&A preparation:
-[`docs/DEFENSE_NOTES.md`](docs/DEFENSE_NOTES.md). AI disclosure:
+[`docs/DECISIONS.md`](docs/DECISIONS.md). AI disclosure:
 [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
 
 ## How to run
@@ -109,7 +108,7 @@ src/report.py             all tables/figures + results/RESULTS_SUMMARY.md
 tests/                    leakage, identities, model shapes; synthetic data for tests only
 notebooks/                Colab notebook
 results/                  tables/ figures/ forecasts/ robustness/
-docs/                     DECISIONS, DEFENSE_NOTES, AI_USAGE
+docs/                     DECISIONS, RESULTS_NARRATIVE, AI_USAGE, RUNBOOK
 ```
 
 ## Reproducibility
