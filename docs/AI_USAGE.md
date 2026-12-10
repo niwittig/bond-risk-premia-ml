@@ -8,11 +8,9 @@ The course allows generative AI and requires this disclosure.
   started from the Claude app and directed by the student through the course brief in
   `capstone/claude_code_instructions.md` (project files) and follow-up messages. It wrote
   and debugged the repository.
-- **OpenAI ChatGPT** reviewed the paper, the course requirements and the results, and
-  drafted the first version of the manuscript.
+- **OpenAI ChatGPT** reviewed the paper, helped structuring and drafting the manuscript.
 - **Anthropic Claude** (model Claude Opus 5.5) checked every number in the manuscript,
-  slides and presentation script against the repository outputs and revised the text and
-  figures against the course guidelines and rubric.
+  slides and presentation script against the repository outputs.
 
 **What the AI did.**
 
